@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0c0d11" />
+  <title>سناب عزوز — كاميرا وقصص ومراسلة مؤقتة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0d11;
+      --surface: #13151c;
+      --card: #161820;
+      --card2: #1c1f29;
+      --gold: #d4af37;
+      --gold-bright: #e5c158;
+      --gold-light: #f3dc8a;
+      --gold-grad: linear-gradient(135deg, #c6a136 0%, #e4c362 50%, #b89128 100%);
+      --snap-yellow: #fffc00;
+      --text: #f8fafc;
+      --muted: #9ca3af;
+      --green: #16a34a;
+      --red: #dc2626;
+      --blue: #38bdf8;
+      --border: rgba(212, 175, 55, 0.35);
+      --border-strong: rgba(212, 175, 55, 0.65);
+      --font-scale: 1;
+    }
+    body.night-soft {
+      --bg: #12141a;
+      --surface: #181b23;
+      --card: #1b1e27;
+      --card2: #222632;
+      --gold: #cfa842;
+      --gold-light: #ebd38c;
+      --text: #e2e8f0;
+      --muted: #9aa5b6;
+      --border: rgba(207, 168, 66, 0.3);
+    }
+    body.large-touch { --font-scale: 1.12; }
+    * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 88px;
+      font-size: calc(15px * var(--font-scale));
+      background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 55%);
+    }
+    header.gold-app-header {
+      background: linear-gradient(180deg, #d7b244 0%, #c19a2e 100%);
+      color: #12100a;
+      padding: 12px 16px 13px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      position: sticky;
+      top: 0;
+      z-index: 55;
+    }
+    .header-main-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .header-icon-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(18, 16, 10, 0.14); border: 1.5px solid rgba(18, 16, 10, 0.25);
+      color: #14120c; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0; flex-shrink: 0; font-size: 16px; font-weight: 800;
+    }
+    .header-avatar-badge {
+      width: 38px; height: 38px; border-radius: 50%; background: #14161e;
+      border: 2px solid #fff3c4; color: var(--gold-bright); display: inline-flex;
+      align-items: center; justify-content: center; font-weight: 900; font-size: 16px;
+      flex-shrink: 0; cursor: pointer;
+    }
+    .brand-title-luxury {
+      font-size: 25px; font-weight: 900; margin: 0; color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); line-height: 1.1;
+    }
+    .header-sub-strip {
+      margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(18, 16, 10, 0.16);
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      flex-wrap: wrap; font-size: 12px; color: #14120c; font-weight: 800;
+    }
+    .pill-dark {
+      display: inline-flex; align-items: center; gap: 5px; background: #13151c;
+      color: var(--gold-light); border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 10px; border-radius: 999px; font-size: 12px; cursor: pointer;
+    }
+    .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+    .container { max-width: 640px; margin: 0 auto; padding: 12px 14px; }
+    .section-header-row { display: flex; justify-content: space-between; align-items: center; margin: 4px 2px 8px; }
+    .section-en-label { font-size: 12px; font-weight: 800; color: var(--gold-light); direction: ltr; }
+    .section-ar-date { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .dual-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .luxury-metric-box {
+      background: linear-gradient(180deg, #161821 0%, #101218 100%);
+      border: 1.5px solid var(--border-strong); border-radius: 14px; padding: 11px 12px;
+    }
+    .metric-box-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 4px; }
+    .metric-box-title { font-size: 12px; color: #e2e8f0; font-weight: 700; }
+    .metric-box-value { font-size: 21px; font-weight: 900; color: var(--gold-bright); text-align: center; line-height: 1.15; margin: 3px 0 5px; }
+    .metric-box-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--gold-light); font-weight: 700; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.05); }
+    .scanner-frame-wrapper { position: relative; padding: 10px; margin: 4px 0 12px; }
+    .scanner-corner { position: absolute; width: 32px; height: 32px; border-color: var(--gold-bright); border-style: solid; pointer-events: none; z-index: 5; }
+    .scanner-corner.tl { top: 0; left: 0; border-width: 3px 0 0 3px; border-top-left-radius: 16px; }
+    .scanner-corner.tr { top: 0; right: 0; border-width: 3px 3px 0 0; border-top-right-radius: 16px; }
+    .scanner-corner.bl { bottom: 0; left: 0; border-width: 0 0 3px 3px; border-bottom-left-radius: 16px; }
+    .scanner-corner.br { bottom: 0; right: 0; border-width: 0 3px 3px 0; border-bottom-right-radius: 16px; }
+    .camera-box {
+      position: relative; width: 100%; height: 270px;
+      background: radial-gradient(circle at center, #1c202c 0%, #0d0f14 100%);
+      border-radius: 14px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.25);
+      display: flex; align-items: center; justify-content: center;
+    }
+    video, #previewImg { width: 100%; height: 100%; object-fit: cover; }
+    .lens-sticker-overlay { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 4; }
+    .lens-emoji { font-size: 56px; }
+    .lens-caption-text { margin-top: 8px; background: rgba(12, 13, 17, 0.78); border: 1px solid var(--border-strong); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; display: none; }
+    .cam-quick-tools { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; z-index: 6; flex-wrap: wrap; }
+    .cam-mini-pill { background: rgba(12, 13, 17, 0.85); border: 1px solid var(--border-strong); color: var(--gold-light); border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .scan-status-pill { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(12, 13, 17, 0.92); border: 1px solid var(--gold); color: var(--gold-light); padding: 5px 14px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; pointer-events: none; z-index: 6; }
+    .filter-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .filter-chip { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .filter-chip.active { background: var(--gold-grad); color: #12100a; border-color: var(--gold); font-weight: 800; }
+    .action-tiles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .gold-action-tile {
+      background: linear-gradient(180deg, #171a23 0%, #11131a 100%);
+      border: 1.5px solid var(--border-strong); border-radius: 14px; padding: 12px 10px;
+      color: #ffffff; font-size: calc(13.5px * var(--font-scale)); font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .btn { border: none; border-radius: 10px; padding: calc(10px * var(--font-scale)) 14px; font-weight: 700; font-size: calc(13.5px * var(--font-scale)); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-gold { background: var(--gold-grad); color: #12100a; font-weight: 800; }
+    .btn-green { background: var(--green); color: #fff; font-weight: 800; }
+    .btn-red { background: var(--red); color: #fff; font-weight: 800; }
+    .btn-outline { background: #14161e; border: 1px solid var(--border-strong); color: var(--gold-light); }
+    .btn-full { width: 100%; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    input, select { width: 100%; background: #0d0f14; border: 1px solid #2e3446; color: #fff; padding: 10px 12px; border-radius: 10px; margin-top: 5px; font-size: calc(14px * var(--font-scale)); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+    nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #101218; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px 4px 9px; z-index: 60; }
+    .nav-btn { background: none; border: none; color: #8b92a1; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 2px 0; }
+    .nav-btn.active { color: var(--gold-bright); }
+    .item-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .item-row:last-child { border-bottom: none; }
+    .badge { background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.35); color: var(--gold-light); padding: 4px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700; display: inline-block; }
+    .story-avatar { width: 54px; height: 54px; border-radius: 50%; background: var(--card2); border: 2.5px solid var(--gold-bright); display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 4px; }
+    .story-avatar.seen { border-color: #4b5563; opacity: 0.75; }
+    .map-canvas-box { position: relative; width: 100%; height: 250px; border-radius: 14px; background: #0e131a; border: 1px solid var(--border-strong); overflow: hidden; }
+    .map-pin { position: absolute; transform: translate(-50%, -50%); text-align: center; cursor: pointer; }
+    .map-pin-circle { width: 42px; height: 42px; border-radius: 50%; background: var(--card2); border: 2px solid var(--gold-bright); display: flex; align-items: center; justify-content: center; font-size: 20px; margin: 0 auto; }
+    .map-pin-tag { margin-top: 3px; background: rgba(12, 13, 17, 0.9); border: 1px solid var(--border); padding: 2px 7px; border-radius: 8px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+    .chat-box { max-height: 260px; overflow-y: auto; background: #0d0f14; border: 1px solid #252936; border-radius: 12px; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .msg-bubble { max-width: 82%; padding: 8px 12px; border-radius: 12px; font-size: 13px; }
+    .msg-me { align-self: flex-start; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .msg-them { align-self: flex-end; background: rgba(212, 175, 55, 0.15); border: 1px solid var(--border); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--card); border: 2px solid var(--gold); border-radius: 18px; padding: 16px; width: 100%; max-width: 460px; text-align: center; }
+    .toast { position: fixed; top: 88px; left: 50%; transform: translateX(-50%); background: #161821; border: 1.5px solid var(--gold); color: var(--gold-light); padding: 9px 18px; border-radius: 30px; font-size: 13.5px; font-weight: 700; z-index: 200; display: none; max-width: 92vw; text-align: center; }
+    .empty-msg { color: var(--muted); font-size: 13px; text-align: center; padding: 12px 0; }
+    .storage-pill { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: rgba(22, 163, 74, 0.12); border: 1px solid rgba(22, 163, 74, 0.38); color: #bbf7d0; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+  </style>
+</head>
+<body class="notranslate">
+<header class="gold-app-header">
+  <div class="header-main-bar">
+    <button type="button" class="header-icon-btn" onclick="switchTab('settings', document.getElementById('navBtnSettings'))">⚙️</button>
+    <div style="text-align:center;"><h1 class="brand-title-luxury">سناب عزوز</h1></div>
+    <div style="display:flex;align-items:center;gap:7px;">
+      <button type="button" class="header-icon-btn" onclick="cycleSnapTtl()" id="headerTtlBtn">5ث</button>
+      <div class="header-avatar-badge" onclick="switchTab('settings', document.getElementById('navBtnSettings'))">👻</div>
+    </div>
+  </div>
+  <div class="header-sub-strip">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span id="todayWeekday">...</span>
+      <span>•</span>
+      <span id="todayFullDate" style="font-size:11px;">...</span>
+      <span id="offlineBadge" style="display:none;background:#7f1d1d;color:#fecaca;padding:2px 6px;border-radius:6px;font-size:10px;">دون إنترنت</span>
+    </div>
+    <div class="pill-dark" onclick="toggleGhostMode()">
+      <span class="live-dot" id="ghostDot"></span>
+      <span id="ghostLabel">الموقع: ظاهر</span>
+    </div>
+  </div>
+</header>
+<div id="toast" class="toast"></div>
+<div class="container">
+  <section id="tab-camera" class="tab-section active">
+    <div class="section-header-row">
+      <span class="section-ar-date" id="todayClock">--:--</span>
+      <span class="section-en-label">SNAP CAMERA</span>
+    </div>
+    <div class="dual-stats-grid">
+      <div class="luxury-metric-box">
+        <div class="metric-box-top"><span class="metric-box-title">نقاط السناب</span><span>🔥</span></div>
+        <div class="metric-box-value" id="snapScoreVal">0</div>
+        <div class="metric-box-bottom"><span>Snap Score</span><span id="memoriesCountMini">0 ذكريات</span></div>
+      </div>
+      <div class="luxury-metric-box">
+        <div class="metric-box-top"><span class="metric-box-title">مؤقت الاختفاء</span><span>⏱️</span></div>
+        <div class="metric-box-value" id="ttlDisplayVal">5ث</div>
+        <div class="metric-box-bottom"><span>Ephemeral TTL</span><span style="cursor:pointer;text-decoration:underline;" onclick="cycleSnapTtl()">تغيير</span></div>
+      </div>
+    </div>
+    <div class="scanner-frame-wrapper">
+      <div class="scanner-corner tl"></div><div class="scanner-corner tr"></div>
+      <div class="scanner-corner bl"></div><div class="scanner-corner br"></div>
+      <div class="camera-box">
+        <video id="video" autoplay playsinline muted style="display:none;"></video>
+        <img id="previewImg" style="display:none;" alt="معاينة السناب" />
+        <div class="lens-sticker-overlay">
+          <div class="lens-emoji" id="lensEmojiOverlay"></div>
+          <div class="lens-caption-text" id="lensCaptionOverlay"></div>
+        </div>
+        <div class="cam-quick-tools">
+          <button type="button" class="cam-mini-pill" onclick="switchCameraFacing()">🔄 قلب</button>
+          <button type="button" class="cam-mini-pill" onclick="addCaptionPrompt()">✏️ نص</button>
+          <label class="cam-mini-pill" style="margin:0;cursor:pointer;">
+            🖼️ صورة
+            <input type="file" accept="image/*" capture="environment" style="display:none" onchange="handleFileImage(event)" />
+          </label>
+        </div>
+        <div id="scanStatusPill" class="scan-status-pill">📸 اضغط «فتح الكاميرا» أو «التقاط سناب»</div>
+        <div id="camPlaceholder" style="text-align:center;color:var(--muted);padding:18px;z-index:2;">
+          <div style="font-size:34px;margin-bottom:6px;">📸</div>
+          <div style="font-size:13px;font-weight:800;color:#e2e8f0;">كاميرا السناب المؤقت والفلاتر</div>
+        </div>
+      </div>
+    </div>
+    <div class="filter-strip" id="filterStrip"></div>
+    <div class="action-tiles-grid">
+      <button type="button" class="gold-action-tile" onclick="startCamera()">🎥 فتح الكاميرا</button>
+      <button type="button" class="gold-action-tile" onclick="captureSnap()">📸 التقاط سناب</button>
+      <button type="button" class="gold-action-tile" onclick="postCapturedToStory()">✨ نشر في قصتي</button>
+      <button type="button" class="gold-action-tile" onclick="saveCapturedToMemories()">💾 حفظ في الذكريات</button>
+    </div>
+    <div class="card" id="capturedSendCard" style="display:none;">
+      <div style="font-weight:800;color:var(--gold-bright);margin-bottom:8px;">📤 إرسال اللقطة الملتقطة كسناب مؤقت:</div>
+      <div class="row-2">
+        <select id="sendTargetFriend"></select>
+        <button type="button" class="btn btn-green" onclick="sendSnapToFriend()">إرسال السناب الآن</button>
+      </div>
+    </div>
+  </section>
+  <section id="tab-chat" class="tab-section">
+    <div class="card"><h3 style="margin-top:0;color:var(--gold-bright)">💬 الأصدقاء والسنابات المؤقتة</h3><div id="friendsList"></div></div>
+    <div class="card" id="activeChatCard" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong id="activeChatTitle" style="color:var(--gold-light);">المحادثة</strong>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeActiveChat()">إغلاق ومسح الرسائل</button>
+      </div>
+      <div class="chat-box" id="chatMessagesBox"></div>
+      <div class="row-2" style="gap:8px;">
+        <input type="text" id="chatInput" placeholder="اكتب رسالة مؤقتة..." style="margin-top:0;" onkeydown="if(event.key==='Enter') sendChatMsg()" />
+        <button type="button" class="btn btn-gold" onclick="sendChatMsg()">إرسال</button>
+      </div>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--gold-bright)">➕ إضافة صديق جديد</h4>
+      <div class="row-2">
+        <input type="text" id="newFriendName" placeholder="اسم الصديق" style="margin-top:0;" />
+        <input type="text" id="newFriendCity" placeholder="المدينة (اختياري)" style="margin-top:0;" />
+      </div>
+      <button type="button" class="btn btn-outline btn-full btn-sm" style="margin-top:8px;" onclick="addFriend()">+ إضافة إلى قائمة الأصدقاء</button>
+    </div>
+  </section>
+  <section id="tab-stories" class="tab-section">
+    <div class="card"><h3 style="margin-top:0;color:var(--gold-bright)">✨ قصص الأصدقاء وقصتي</h3><div id="storiesGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;"></div></div>
+    <div class="card"><h3 style="margin-top:0;color:var(--gold-bright)">🔥 اكتشف (Discover)</h3><div id="discoverList"></div></div>
+  </section>
+  <section id="tab-map" class="tab-section">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="margin:0;color:var(--gold-bright)">🗺️ خريطة السناب</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleGhostMode()" id="mapGhostBtn">وضع الشبح: إيقاف</button>
+      </div>
+      <div class="map-canvas-box" id="mapCanvasBox"></div>
+    </div>
+    <div class="card"><h3 style="margin-top:0;color:var(--gold-bright)">🖼️ الذكريات المحفوظة (Memories)</h3><div id="memoriesGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"></div></div>
+  </section>
+  <section id="tab-settings" class="tab-section">
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--gold-bright)">⚙️ مظهر التطبيق</h3>
+      <div class="row-2">
+        <button type="button" class="btn btn-outline" onclick="toggleNightSoft()">🌙 وضع الراحة الليلية</button>
+        <button type="button" class="btn btn-outline" onclick="toggleLargeTouch()">أ+ تكبير الخط والأزرار</button>
+      </div>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--gold-bright)">🔐 الحماية برمز PIN والنسخ الاحتياطي الدائم</h4>
+      <div class="storage-pill"><span>🛡️ تخزين دائم (localStorage + IndexedDB)</span><span id="vaultStatusText">جاهز</span></div>
+      <div class="row-2" style="margin-bottom:10px;">
+        <input type="password" id="pinInput" maxlength="6" placeholder="تعيين رمز PIN لحماية التصفير" style="margin-top:0;" />
+        <button type="button" class="btn btn-outline" onclick="savePin()">حفظ / تحديث PIN</button>
+      </div>
+      <div class="row-2">
+        <button type="button" class="btn btn-gold btn-sm" onclick="exportBackup()">⬇️ تنزيل نسخة JSON</button>
+        <label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;">⬆️ استعادة نسخة<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(event)" /></label>
+      </div>
+      <button type="button" class="btn btn-red btn-full" style="margin-top:12px;" onclick="resetAllData()">تصفير جميع بيانات التطبيق</button>
+    </div>
+  </section>
+</div>
+<div id="snapViewerModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong id="viewerAuthorTitle" style="color:var(--gold-bright);">سناب</strong>
+      <span class="badge" id="viewerCountdownBadge">5ث</span>
+    </div>
+    <div id="viewerContentArea" style="min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;"></div>
+    <button type="button" class="btn btn-outline btn-full" style="margin-top:12px;" onclick="closeSnapViewer()">إغلاق الآن</button>
+  </div>
+</div>
+<canvas id="snapCanvas" width="480" height="640" style="display:none;"></canvas>
+<nav class="bottom-nav">
+  <button type="button" class="nav-btn active" id="navBtnCamera" onclick="switchTab('camera', this)"><span>📸</span><span>الكاميرا</span></button>
+  <button type="button" class="nav-btn" id="navBtnChat" onclick="switchTab('chat', this)"><span>💬</span><span>الدردشة</span></button>
+  <button type="button" class="nav-btn" id="navBtnStories" onclick="switchTab('stories', this)"><span>✨</span><span>القصص</span></button>
+  <button type="button" class="nav-btn" id="navBtnMap" onclick="switchTab('map', this)"><span>🗺️</span><span>الخريطة</span></button>
+  <button type="button" class="nav-btn" id="navBtnSettings" onclick="switchTab('settings', this)"><span>⚙️</span><span>الإعدادات</span></button>
+</nav>
+<script>
+  const STORAGE_KEY = 'snap_azouz_v1';
+  const MIRROR_KEY = 'snap_azouz_mirror_v1';
+  const IDB_NAME = 'SnapAzouzVault';
+  const IDB_STORE = 'state';
+  const WEEKDAYS_AR = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  const MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const FILTERS = [
+    { name: 'عادي', css: 'none', emoji: '' },
+    { name: 'تاج ذهبي', css: 'contrast(1.12) saturate(1.25)', emoji: '👑' },
+    { name: 'نظارة شمس', css: 'brightness(1.06) contrast(1.08)', emoji: '🕶️' },
+    { name: 'أبيض وأسود', css: 'grayscale(1) contrast(1.2)', emoji: '' },
+    { name: 'دافئ', css: 'sepia(0.42) saturate(1.3)', emoji: '☀️' },
+    { name: 'أرجواني', css: 'hue-rotate(65deg) saturate(1.4)', emoji: '💜' }
+  ];
+  const defaultState = {
+    snapScore: 120, snapTtl: 5, ghostMode: false, pin: '',
+    friends: [
+      { id: 'f1', name: 'سارة', avatar: '👩🏻‍🎨', city: 'دمشق', streak: 24, x: 32, y: 38, unreadSnap: 'لقطة صباحية ☀️', messages: [{ from: 'them', text: 'مرحباً! أرسلت لك سناباً' }] },
+      { id: 'f2', name: 'عمر', avatar: '🧔🏻‍♂️', city: 'حلب', streak: 15, x: 68, y: 58, unreadSnap: null, messages: [{ from: 'me', text: 'كيف حالك اليوم؟' }] },
+      { id: 'f3', name: 'ليلى', avatar: '🧕🏻', city: 'حمص', streak: 49, x: 52, y: 28, unreadSnap: null, messages: [] }
+    ],
+    stories: [
+      { id: 's_mine', author: 'قصتي', avatar: '➕', caption: 'أضف لقطتك اليومية!', image: '', seen: false },
+      { id: 's_1', author: 'سارة', avatar: '👩🏻‍🎨', caption: 'جولة الصباح ☕', image: '', seen: false },
+      { id: 's_2', author: 'عمر', avatar: '🧔🏻‍♂️', caption: 'غروب جميل 🌇', image: '', seen: false },
+      { id: 's_3', author: 'ليلى', avatar: '🧕🏻', caption: 'قراءة ومساء هادئ 📚', image: '', seen: true }
+    ],
+    discover: [
+      { title: 'أحدث تقنيات الكاميرا والواقع المعزز', tag: 'تقنية' },
+      { title: 'أفكار لتصوير قصص يومية جذابة', tag: 'إبداع' },
+      { title: 'نصائح لحماية الخصوصية وإدارة البيانات', tag: 'خصوصية' }
+    ],
+    memories: []
+  };
+  let state = loadState();
+  let activeFilterIdx = 0, captionText = '', capturedImageData = '', videoStream = null, facingMode = 'environment', activeChatFriendId = null, viewerInterval = null, toastTimer = null;
+  function loadState() {
+    try { const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(MIRROR_KEY); if (raw) return { ...structuredClone(defaultState), ...JSON.parse(raw) }; } catch (_) {}
+    return structuredClone(defaultState);
+  }
+  function writeIndexedDb(snap) {
+    try {
+      if (!('indexedDB' in window)) return;
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = e => { const db = e.target.result; if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE); };
+      req.onsuccess = e => { const db = e.target.result; const tx = db.transaction(IDB_STORE, 'readwrite'); tx.objectStore(IDB_STORE).put(snap, 'main'); tx.oncomplete = () => db.close(); };
+    } catch (_) {}
+  }
+  function saveState() {
+    const serialized = JSON.stringify(state);
+    try { localStorage.setItem(STORAGE_KEY, serialized); } catch (_) {}
+    try { localStorage.setItem(MIRROR_KEY, serialized); } catch (_) {}
+    writeIndexedDb(structuredClone(state));
+    renderAll();
+  }
+  function showToast(msg) {
+    const el = document.getElementById('toast'); el.textContent = msg; el.style.display = 'block';
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+  }
+  function checkPin(label) {
+    if (!state.pin) return true;
+    const input = prompt(`أدخل رمز PIN لتأكيد (${label}):`);
+    if (input === null || input.trim() !== state.pin) { showToast('❌ رمز PIN غير صحيح'); return false; }
+    return true;
+  }
+  function savePin() {
+    if (state.pin && !checkPin('تغيير رمز PIN')) return;
+    state.pin = (document.getElementById('pinInput').value || '').trim();
+    document.getElementById('pinInput').value = '';
+    saveState();
+    showToast(state.pin ? '🔐 تم حفظ رمز PIN' : '🔓 تم إلغاء رمز PIN');
+  }
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('todayWeekday').textContent = WEEKDAYS_AR[now.getDay()];
+    document.getElementById('todayFullDate').textContent = `${now.getDate()} ${MONTHS_AR[now.getMonth()]} ${now.getFullYear()}`;
+    document.getElementById('todayClock').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+  function switchTab(tabName, btn) {
+    if (tabName !== 'camera') stopCamera();
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+  function cycleSnapTtl() {
+    const list = [3, 5, 7, 10];
+    state.snapTtl = list[(list.indexOf(state.snapTtl) + 1) % list.length];
+    saveState();
+    showToast(`مدة اختفاء السناب: ${state.snapTtl} ثوانٍ`);
+  }
+  function toggleGhostMode() {
+    state.ghostMode = !state.ghostMode;
+    saveState();
+    showToast(state.ghostMode ? '👻 تم تفعيل وضع الشبح' : '📍 موقعك ظاهر للأصدقاء');
+  }
+  function toggleNightSoft() {
+    const active = document.body.classList.toggle('night-soft');
+    try { localStorage.setItem('snap_azouz_night', active ? '1' : '0'); } catch (_) {}
+    showToast(active ? '🌙 وضع الراحة الليلية مفعّل' : '🌑 الوضع الداكن القياسي');
+  }
+  function toggleLargeTouch() {
+    const active = document.body.classList.toggle('large-touch');
+    try { localStorage.setItem('snap_azouz_large', active ? '1' : '0'); } catch (_) {}
+    showToast(active ? '🔍 تم تكبير الخط والأزرار' : '📏 الحجم القياسي');
+  }
+  function stopCamera() {
+    if (videoStream) { videoStream.getTracks().forEach(t => t.stop()); videoStream = null; }
+    const v = document.getElementById('video'); v.srcObject = null; v.style.display = 'none';
+    const p = document.getElementById('previewImg');
+    if (!p.src || p.style.display === 'none') document.getElementById('camPlaceholder').style.display = 'block';
+  }
+  async function startCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return showToast('استخدم زر «صورة» لرفع صورة');
+    try {
+      stopCamera();
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: facingMode } }, audio: false });
+      videoStream = stream;
+      const v = document.getElementById('video'); v.srcObject = stream; v.style.display = 'block';
+      document.getElementById('previewImg').style.display = 'none';
+      document.getElementById('camPlaceholder').style.display = 'none';
+      await v.play().catch(() => {});
+      document.getElementById('scanStatusPill').textContent = '🎥 الكاميرا نشطة';
+    } catch (_) { showToast('تعذر فتح الكاميرا؛ استخدم «صورة»'); }
+  }
+  async function switchCameraFacing() { facingMode = facingMode === 'environment' ? 'user' : 'environment'; await startCamera(); }
+  function addCaptionPrompt() {
+    const txt = prompt('اكتب نصاً يظهر على اللقطة:', captionText);
+    if (txt === null) return;
+    captionText = txt.trim();
+    const el = document.getElementById('lensCaptionOverlay');
+    el.textContent = captionText; el.style.display = captionText ? 'block' : 'none';
+  }
+  function renderFilterStrip() {
+    document.getElementById('filterStrip').innerHTML = FILTERS.map((f, i) => `
+      <button type="button" class="filter-chip ${i === activeFilterIdx ? 'active' : ''}" onclick="selectFilter(${i})">${f.emoji ? f.emoji + ' ' : ''}${f.name}</button>
+    `).join('');
+  }
+  function selectFilter(idx) {
+    activeFilterIdx = idx;
+    const f = FILTERS[idx];
+    document.getElementById('video').style.filter = f.css;
+    document.getElementById('previewImg').style.filter = f.css;
+    document.getElementById('lensEmojiOverlay').textContent = f.emoji;
+    renderFilterStrip();
+  }
+  function buildCompositeImage(sourceEl) {
+    const canvas = document.getElementById('snapCanvas');
+    canvas.width = 480; canvas.height = 640;
+    const ctx = canvas.getContext('2d');
+    const f = FILTERS[activeFilterIdx];
+    ctx.filter = f.css || 'none';
+    if (sourceEl) ctx.drawImage(sourceEl, 0, 0, 480, 640);
+    else { ctx.fillStyle = '#141822'; ctx.fillRect(0, 0, 480, 640); ctx.fillStyle = '#e5c158'; ctx.font = 'bold 24px Tajawal, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('سناب عزوز', 240, 290); }
+    ctx.filter = 'none';
+    if (f.emoji) { ctx.font = '72px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(f.emoji, 240, 230); }
+    if (captionText) { ctx.fillStyle = 'rgba(0,0,0,0.72)'; ctx.fillRect(0, 400, 480, 52); ctx.fillStyle = '#fff'; ctx.font = 'bold 20px Tajawal, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(captionText, 240, 433); }
+    return canvas.toDataURL('image/jpeg', 0.85);
+  }
+  function captureSnap() {
+    const v = document.getElementById('video'), p = document.getElementById('previewImg');
+    const src = (v.style.display !== 'none' && v.srcObject && v.readyState >= 2) ? v : ((p.style.display !== 'none' && p.src) ? p : null);
+    capturedImageData = buildCompositeImage(src);
+    stopCamera();
+    p.src = capturedImageData; p.style.display = 'block';
+    document.getElementById('camPlaceholder').style.display = 'none';
+    document.getElementById('capturedSendCard').style.display = 'block';
+    showToast('📸 تم التقاط السناب');
+  }
+  function handleFileImage(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        capturedImageData = buildCompositeImage(img);
+        stopCamera();
+        const p = document.getElementById('previewImg'); p.src = capturedImageData; p.style.display = 'block';
+        document.getElementById('camPlaceholder').style.display = 'none';
+        document.getElementById('capturedSendCard').style.display = 'block';
+        showToast('🖼️ تم تجهيز الصورة');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  }
+  function ensureCapturedReady() { if (!capturedImageData) capturedImageData = buildCompositeImage(null); }
+  function postCapturedToStory() {
+    ensureCapturedReady();
+    state.stories[0].image = capturedImageData; state.stories[0].caption = captionText || 'قصتي الجديدة ✨'; state.stories[0].seen = false; state.snapScore += 15;
+    saveState(); showToast('✨ تم النشر في قصتك');
+  }
+  function saveCapturedToMemories() {
+    ensureCapturedReady();
+    state.memories.unshift({ id: Date.now(), image: capturedImageData, caption: captionText || 'ذكرى محفوظة', date: new Date().toLocaleDateString('ar-SY') });
+    if (state.memories.length > 24) state.memories.length = 24;
+    saveState(); showToast('💾 تم الحفظ في الذكريات');
+  }
+  function sendSnapToFriend() {
+    ensureCapturedReady();
+    const friend = state.friends.find(f => f.id === document.getElementById('sendTargetFriend').value);
+    if (!friend) return;
+    friend.streak = (Number(friend.streak) || 0) + 1;
+    friend.unreadSnap = captionText || 'سناب صورة 📸';
+    friend.messages.push({ from: 'me', text: `📸 سناب (${state.snapTtl}ث): ${captionText || 'صورة'}` });
+    state.snapScore += 10;
+    document.getElementById('capturedSendCard').style.display = 'none';
+    saveState(); showToast(`🚀 تم الإرسال إلى ${friend.name}`);
+  }
+  function addFriend() {
+    const name = (document.getElementById('newFriendName').value || '').trim();
+    const city = (document.getElementById('newFriendCity').value || '').trim() || 'محلي';
+    if (!name) return showToast('اكتب اسم الصديق');
+    state.friends.push({ id: 'f_' + Date.now(), name, avatar: '😎', city, streak: 1, x: 20 + Math.floor(Math.random() * 60), y: 25 + Math.floor(Math.random() * 55), unreadSnap: null, messages: [] });
+    document.getElementById('newFriendName').value = ''; document.getElementById('newFriendCity').value = '';
+    saveState(); showToast(`تمت إضافة ${name}`);
+  }
+  function openFriendChat(id) {
+    const friend = state.friends.find(f => f.id === id);
+    if (!friend) return;
+    if (friend.unreadSnap) { const lbl = friend.unreadSnap; friend.unreadSnap = null; saveState(); openSnapViewer(friend.name, '', lbl, state.snapTtl); return; }
+    activeChatFriendId = id;
+    document.getElementById('activeChatTitle').textContent = `💬 ${friend.name} (🔥 ${friend.streak})`;
+    document.getElementById('activeChatCard').style.display = 'block';
+    renderChatMessages();
+  }
+  function closeActiveChat() {
+    const friend = state.friends.find(f => f.id === activeChatFriendId);
+    if (friend && friend.messages.length) { friend.messages = []; showToast('💨 تم مسح الرسائل المؤقتة'); }
+    activeChatFriendId = null; document.getElementById('activeChatCard').style.display = 'none'; saveState();
+  }
+  function renderChatMessages() {
+    const friend = state.friends.find(f => f.id === activeChatFriendId);
+    const box = document.getElementById('chatMessagesBox');
+    if (!friend || !box) return;
+    box.innerHTML = friend.messages.length ? friend.messages.map(m => `<div class="msg-bubble ${m.from === 'me' ? 'msg-me' : 'msg-them'}">${escapeHtml(m.text)}</div>`).join('') : '<div class="empty-msg">الرسائل تختفي عند إغلاق المحادثة</div>';
+  }
+  function sendChatMsg() {
+    const inp = document.getElementById('chatInput'), txt = (inp.value || '').trim();
+    const friend = state.friends.find(f => f.id === activeChatFriendId);
+    if (!txt || !friend) return;
+    friend.messages.push({ from: 'me', text: txt }); inp.value = ''; renderChatMessages(); saveState();
+  }
+  function openSnapViewer(author, imgSrc, caption, seconds) {
+    clearInterval(viewerInterval);
+    let left = Math.max(1, Number(seconds) || 5);
+    document.getElementById('viewerAuthorTitle').textContent = `سناب من: ${author}`;
+    document.getElementById('viewerCountdownBadge').textContent = `${left}ث`;
+    document.getElementById('viewerContentArea').innerHTML = `${imgSrc ? `<img src="${imgSrc}" style="max-width:100%;max-height:240px;border-radius:12px;" alt="سناب" />` : '<div style="font-size:52px;">👻</div>'}<div style="font-weight:800;font-size:15px;">${escapeHtml(caption || '')}</div>`;
+    document.getElementById('snapViewerModal').classList.add('open');
+    viewerInterval = setInterval(() => { left -= 1; document.getElementById('viewerCountdownBadge').textContent = `${Math.max(0, left)}ث`; if (left <= 0) closeSnapViewer(); }, 1000);
+  }
+  function closeSnapViewer() { clearInterval(viewerInterval); document.getElementById('snapViewerModal').classList.remove('open'); }
+  function openStoryItem(id) {
+    const st = state.stories.find(s => s.id === id);
+    if (!st) return;
+    if (st.id === 's_mine' && !st.image) { switchTab('camera', document.getElementById('navBtnCamera')); showToast('التقط لقطة ثم اضغط «نشر في قصتي»'); return; }
+    st.seen = true; saveState(); openSnapViewer(st.author, st.image, st.caption, state.snapTtl);
+  }
+  function escapeHtml(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function renderAll() {
+    document.getElementById('snapScoreVal').textContent = Number(state.snapScore || 0).toLocaleString('en-US');
+    document.getElementById('memoriesCountMini').textContent = `${state.memories.length} ذكريات`;
+    document.getElementById('ttlDisplayVal').textContent = `${state.snapTtl}ث`;
+    document.getElementById('headerTtlBtn').textContent = `${state.snapTtl}ث`;
+    document.getElementById('ghostLabel').textContent = state.ghostMode ? 'الشبح: مفعّل' : 'الموقع: ظاهر';
+    document.getElementById('ghostDot').style.background = state.ghostMode ? '#fbbf24' : '#4ade80';
+    document.getElementById('mapGhostBtn').textContent = state.ghostMode ? 'وضع الشبح: مفعّل' : 'وضع الشبح: إيقاف';
+    document.getElementById('sendTargetFriend').innerHTML = state.friends.map(f => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.name)} (🔥 ${f.streak})</option>`).join('');
+    document.getElementById('friendsList').innerHTML = state.friends.map(f => `
+      <div class="item-row" style="cursor:pointer;" onclick="openFriendChat('${escapeHtml(f.id)}')">
+        <div><strong>${escapeHtml(f.avatar)} ${escapeHtml(f.name)}</strong><div style="font-size:12px;color:${f.unreadSnap ? 'var(--gold-bright)' : 'var(--muted)'};">${f.unreadSnap ? '🔴 سناب جديد' : 'محادثة مؤقتة • ' + escapeHtml(f.city)}</div></div>
+        <span class="badge">🔥 ${f.streak}</span>
+      </div>`).join('');
+    document.getElementById('storiesGrid').innerHTML = state.stories.map(s => `<div style="cursor:pointer;" onclick="openStoryItem('${escapeHtml(s.id)}')"><div class="story-avatar ${s.seen ? 'seen' : ''}">${escapeHtml(s.avatar)}</div><div style="font-size:11.5px;font-weight:700;">${escapeHtml(s.author)}</div></div>`).join('');
+    document.getElementById('discoverList').innerHTML = state.discover.map(d => `<div class="item-row" style="cursor:pointer;" onclick="openSnapViewer('${escapeHtml(d.tag)}', '', '${escapeHtml(d.title)}', 5)"><div><span class="badge" style="margin-bottom:4px;">${escapeHtml(d.tag)}</span><div style="font-weight:700;font-size:13.5px;">${escapeHtml(d.title)}</div></div><span>◀</span></div>`).join('');
+    const pinsHtml = state.friends.map(f => `<div class="map-pin" style="left:${f.x}%;top:${f.y}%;" onclick="openFriendChat('${escapeHtml(f.id)}')"><div class="map-pin-circle">${escapeHtml(f.avatar)}</div><div class="map-pin-tag">${escapeHtml(f.name)}</div></div>`).join('');
+    const myPinHtml = state.ghostMode ? '' : `<div class="map-pin" style="left:50%;top:50%;"><div class="map-pin-circle" style="border-color:var(--snap-yellow);">👻</div><div class="map-pin-tag">أنت</div></div>`;
+    document.getElementById('mapCanvasBox').innerHTML = pinsHtml + myPinHtml;
+    document.getElementById('memoriesGrid').innerHTML = state.memories.length ? state.memories.map(m => `<div style="cursor:pointer;" onclick="openSnapViewer('الذكريات (${escapeHtml(m.date)})', '${m.image}', '${escapeHtml(m.caption)}', 6)"><img src="${m.image}" style="width:100%;height:105px;object-fit:cover;border-radius:10px;border:1px solid var(--border);" alt="ذكرى" /></div>`).join('') : '<div class="empty-msg" style="grid-column:1/-1;">لا توجد ذكريات محفوظة بعد</div>';
+    document.getElementById('vaultStatusText').textContent = `محفوظ (${state.friends.length} أصدقاء • ${state.memories.length} ذكريات)`;
+  }
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `snap_azouz_backup_${new Date().toISOString().slice(0, 10)}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500); showToast('⬇️ تم تنزيل النسخة الاحتياطية');
+  }
+  function importBackup(e) {
+    const file = e.target.files && e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try { const parsed = JSON.parse(ev.target.result); if (!parsed || !Array.isArray(parsed.friends)) return showToast('ملف غير صالح'); state = { ...structuredClone(defaultState), ...parsed }; saveState(); showToast('⬆️ تمت الاستعادة'); } catch (_) { showToast('تعذر قراءة الملف'); }
+    };
+    reader.readAsText(file); e.target.value = '';
+  }
+  function resetAllData() {
+    if (!checkPin('تصفير جميع البيانات') || !confirm('هل تريد تصفير جميع بيانات التطبيق؟')) return;
+    stopCamera(); state = structuredClone(defaultState); saveState(); showToast('تم التصفير');
+  }
+  try {
+    if (localStorage.getItem('snap_azouz_night') === '1') document.body.classList.add('night-soft');
+    if (localStorage.getItem('snap_azouz_large') === '1') document.body.classList.add('large-touch');
+  } catch (_) {}
+  window.addEventListener('online', () => { document.getElementById('offlineBadge').style.display = 'none'; });
+  window.addEventListener('offline', () => { document.getElementById('offlineBadge').style.display = 'inline-block'; });
+  if (!navigator.onLine) document.getElementById('offlineBadge').style.display = 'inline-block';
+  updateClock(); setInterval(updateClock, 1000); renderFilterStrip(); renderAll();
+</script>
+</body>
+</html>
