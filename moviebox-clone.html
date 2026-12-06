@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MovieBox Pro — أفلام ومسلسلات بالترجمة العربية</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #141821;
+      --surface-2: #1c222e;
+      --border: #262e3d;
+      --text: #f3f5f8;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-dark: #059669;
+      --gold: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 76px;
+      overflow-x: hidden;
+    }
+
+    /* Top Search Bar (MovieBox style) */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 13, 18, 0.94);
+      backdrop-filter: blur(10px);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .app-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #3b82f6);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.92rem;
+      padding: 6px 4px;
+      outline: none;
+    }
+    .search-btn {
+      background: transparent;
+      border: none;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .api-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .api-btn.connected {
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    /* Category Tabs */
+    .cat-tabs {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 10px 4px 2px;
+      max-width: 1200px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+    .cat-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      padding-bottom: 6px;
+      border-bottom: 2px solid transparent;
+    }
+    .cat-tab.active {
+      color: #fff;
+      border-bottom-color: var(--green);
+    }
+
+    .main-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 300px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, #0b0d12 8%, rgba(11,13,18,0.45) 55%, rgba(11,13,18,0.15) 100%);
+    }
+    .hero-info {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      left: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .hero-meta {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .play-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+    }
+
+    /* Status / Setup Banner */
+    .setup-card {
+      background: linear-gradient(135deg, #1e293b, #141821);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .setup-card p {
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+    .setup-card button {
+      background: var(--gold);
+      color: #111827;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Horizontal Rows */
+    .section { margin-bottom: 22px; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .sec-title { font-size: 1.05rem; font-weight: 800; }
+    .sec-more {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+      font-weight: 800;
+    }
+
+    .row-scroll {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 136px;
+      gap: 11px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .row-scroll::-webkit-scrollbar { display: none; }
+
+    .grid-all {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 12px;
+    }
+
+    .poster-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .poster-thumb {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .poster-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sub-tag {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(11, 13, 18, 0.85);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .rate-tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(11, 13, 18, 0.85);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .card-name {
+      font-size: 0.83rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      z-index: 45;
+      background: rgba(20, 24, 33, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 0;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn span.ico { font-size: 1.15rem; }
+    .nav-btn.active { color: var(--green); }
+
+    /* Modal Player & Details */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .media-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .media-stage iframe, .media-stage video {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    .sub-overlay {
+      position: absolute;
+      bottom: 42px;
+      left: 5%;
+      right: 5%;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 2px 6px #000, 0 0 10px #000;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 4px 10px;
+      border-radius: 6px;
+      pointer-events: none;
+      display: none;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .modal-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+    .local-attach {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .local-attach input { width: 100%; margin-top: 4px; color: var(--text); }
+    .api-input-group { display: flex; flex-direction: column; gap: 10px; }
+    .api-input-group input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 12px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="search-row">
+      <div class="app-logo">M</div>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="ابحث عن فيلم أو مسلسل (2000 - 2026)..." />
+        <button id="searchBtn" class="search-btn">بحث</button>
+      </div>
+      <button id="openApiBtn" class="api-btn">ربط TMDB</button>
+    </div>
+    <nav class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" data-cat="all">الشائع</button>
+      <button class="cat-tab" data-cat="movie">أفلام</button>
+      <button class="cat-tab" data-cat="tv">مسلسلات</button>
+      <button class="cat-tab" data-cat="turkish">الدراما التركية</button>
+      <button class="cat-tab" data-cat="arabic">عربي</button>
+      <button class="cat-tab" data-cat="2000s">2000 - 2015</button>
+    </nav>
+  </header>
+
+  <main class="main-wrap" id="mainView">
+    <!-- Hero -->
+    <section class="hero" id="heroCard">
+      <img id="heroImg" alt="" />
+      <div class="hero-grad"></div>
+      <div class="hero-info">
+        <div>
+          <span class="hero-badge" id="heroBadge">مترجم للعربية • HD</span>
+          <h1 class="hero-title" id="heroTitle"></h1>
+          <div class="hero-meta" id="heroMeta"></div>
+        </div>
+        <button class="play-circle" id="heroPlayBtn" aria-label="تشغيل">▶</button>
+      </div>
+    </section>
+
+    <!-- TMDB Live Connection Banner -->
+    <section class="setup-card" id="tmdbBanner">
+      <p id="tmdbBannerText">وضع المكتبة المدمجة يعمل الآن. لفتح <strong>آلاف الأفلام والمسلسلات والبوسترات الحقيقية (2000 - 2026)</strong> تلقائياً، أضف مفتاح TMDB المجاني.</p>
+      <button id="bannerApiBtn">تفعيل المكتبة الكاملة</button>
+    </section>
+
+    <!-- Section 1: Trending -->
+    <section class="section" id="secTrending">
+      <div class="sec-head">
+        <h2 class="sec-title" id="sec1Title">الأكثر مشاهدة الآن</h2>
+        <button class="sec-more" id="loadMoreBtn" style="display:none;">تحميل المزيد +</button>
+      </div>
+      <div class="filter-pills" id="genrePills">
+        <button class="pill active" data-genre="all">الكل</button>
+        <button class="pill" data-genre="أكشن">أكشن</button>
+        <button class="pill" data-genre="دراما">دراما</button>
+        <button class="pill" data-genre="خيال علمي">خيال علمي</button>
+        <button class="pill" data-genre="إثارة">إثارة</button>
+        <button class="pill" data-genre="رعب">رعب</button>
+        <button class="pill" data-genre="أنمي">أنمي</button>
+      </div>
+      <div class="row-scroll" id="rowTrending"></div>
+    </section>
+
+    <!-- Section 2: Turkish & Arabic Drama -->
+    <section class="section" id="secDrama">
+      <div class="sec-head">
+        <h2 class="sec-title">الدراما التركية والعربية</h2>
+      </div>
+      <div class="row-scroll" id="rowDrama"></div>
+    </section>
+
+    <!-- Section 3: Classics & Modern (2000 - 2026) -->
+    <section class="section" id="secArchive">
+      <div class="sec-head">
+        <h2 class="sec-title">أرشيف السينما (2000 - 2026)</h2>
+      </div>
+      <div class="grid-all" id="gridArchive"></div>
+    </section>
+  </main>
+
+  <!-- Secondary Views (Saved / Player) -->
+  <main class="main-wrap" id="subView" style="display:none;"></main>
+
+  <!-- Bottom Navigation -->
+  <footer class="bottom-nav">
+    <button class="nav-btn active" data-nav="home"><span class="ico">🏠</span><span>الرئيسية</span></button>
+    <button class="nav-btn" data-nav="movies"><span class="ico">🎬</span><span>الأفلام</span></button>
+    <button class="nav-btn" data-nav="saved"><span class="ico">❤️</span><span>قائمتي</span></button>
+    <button class="nav-btn" data-nav="local"><span class="ico">📁</span><span>مشغل الجهاز</span></button>
+  </footer>
+
+  <!-- Movie / Player Modal -->
+  <div class="modal" id="playerModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="modalTitle" style="font-size:1.05rem;"></h3>
+        <button class="close-btn" id="closeModalBtn">إغلاق ✕</button>
+      </div>
+
+      <div class="media-stage" id="mediaStage"></div>
+
+      <div class="action-row">
+        <button class="btn-primary" id="btnTrailer">▶ الإعلان الرسمي (صوت وصورة)</button>
+        <button class="btn-sec" id="btnFreeStream">🎞️ تشغيل بث مجاني</button>
+        <button class="btn-sec" id="btnFav">🤍 أضف لقائمتي</button>
+      </div>
+
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="local-attach">
+        <div>
+          <label>تشغيل ملف الفيلم من جهازك (MP4/MKV):</label>
+          <input type="file" id="modalVideoInput" accept="video/*" />
+        </div>
+        <div>
+          <label>إرفاق ملف ترجمة عربية (.srt):</label>
+          <input type="file" id="modalSrtInput" accept=".srt,.vtt,.txt" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TMDB API Key Modal -->
+  <div class="modal" id="apiModal">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-top">
+        <h3>ربط قاعدة بيانات TMDB الحقيقية</h3>
+        <button class="close-btn" id="closeApiModal">✕</button>
+      </div>
+      <div class="api-input-group">
+        <p style="font-size:0.85rem; color:#cbd5e1; line-height:1.6;">
+          أدخل مفتاح <strong>TMDB API Key (v3)</strong> لجلب آلاف الأفلام والمسلسلات العربية والتركية والأجنبية (2000 - 2026) مع بوستراتها الأصلية وإعلاناتها الرسمية تلقائياً.
+        </p>
+        <input id="apiKeyInput" type="text" placeholder="مثال: a1b2c3d4e5f6g7h8i9j0..." />
+        <div style="display:flex; gap:8px;">
+          <button class="btn-primary" id="saveApiBtn" style="flex:1;">حفظ وتفعيل</button>
+          <button class="btn-sec" id="clearApiBtn">حذف المفتاح</button>
+        </div>
+        <span id="apiFeedback" style="font-size:0.82rem; color:var(--green);"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TMDB_IMG = "https://image.tmdb.org/t/p/w500";
+    const TMDB_BACKDROP = "https://image.tmdb.org/t/p/w780";
+    const STORAGE_KEY_API = "mb_tmdb_key_v1";
+    const STORAGE_KEY_FAV = "mb_fav_ids_v1";
+
+    function escapeXml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+    }
+
+    const PALETTES = [
+      ["#7f1d1d", "#0f172a", "#fca5a5"],
+      ["#065f46", "#0b0d12", "#6ee7b7"],
+      ["#1e3a8a", "#0f172a", "#93c5fd"],
+      ["#581c87", "#111827", "#d8b4fe"],
+      ["#78350f", "#0b0d12", "#fcd34d"],
+      ["#164e63", "#0f172a", "#67e8f9"]
+    ];
+
+    function makeCover(title, year, genre, rating, idx, wide = false) {
+      const [c1, c2, acc] = PALETTES[idx % PALETTES.length];
+      const w = wide ? 800 : 400;
+      const h = wide ? 450 : 600;
+      const t = escapeXml(title);
+      const g = escapeXml(genre);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="${w}" height="${h}" fill="url(#g)"/>
+        <circle cx="${w * 0.82}" cy="${h * 0.2}" r="${h * 0.22}" fill="${acc}" opacity="0.14"/>
+        <text x="${w / 2}" y="${h * 0.46}" text-anchor="middle" fill="#ffffff" font-family="system-ui, Arial, sans-serif" font-size="${wide ? 36 : 26}" font-weight="900">${t.slice(0, 26)}</text>
+        <text x="${w / 2}" y="${h * 0.56}" text-anchor="middle" fill="${acc}" font-family="system-ui, Arial, sans-serif" font-size="${wide ? 20 : 16}" font-weight="700">${year} • ${g} • ★ ${rating}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const BUILTIN_ITEMS = [
+      { id: "b1", title: "Dune: Part Two", year: 2024, type: "movie", region: "foreign", genre: "خيال علمي / مغامرة", rating: "8.5", yt: "Way9Dexny3w", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4", desc: "يتحد بول أتريدس مع الفريمن لخوض معركة الانتقام ضد المتآمرين الذين دمروا عائلته." },
+      { id: "b2", title: "Oppenheimer", year: 2023, type: "movie", region: "foreign", genre: "دراما / تاريخ", rating: "8.3", yt: "uYPbbksJxIg", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4", desc: "قصة العالم الفيزيائي روبرت أوبنهايمر ودوره المحوري في تطوير القنبلة الذرية." },
+      { id: "b3", title: "Interstellar", year: 2014, type: "movie", region: "foreign", genre: "خيال علمي / دراما", rating: "8.7", yt: "zSWdZVtXT7E", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4", desc: "فريق من المستكشفين يسافر عبر ثقب دودي في الفضاء لضمان بقاء البشرية." },
+      { id: "b4", title: "The Dark Knight", year: 2008, type: "movie", region: "foreign", genre: "أكشن / إثارة", rating: "9.0", yt: "EXeTwQWrcwY", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4", desc: "يواجه باتمان التحدي النفسي والأخلاقي الأكبر عندما ينشر الجوكر الفوضى في غوثام." },
+      { id: "b5", title: "Inception", year: 2010, type: "movie", region: "foreign", genre: "خيال علمي / أكشن", rating: "8.8", yt: "YoHD9XEInc0", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4", desc: "لص محترف يسرق الأسرار من خلال التسلل إلى اللاوعي أثناء الحلم." },
+      { id: "b6", title: "Gladiator", year: 2000, type: "movie", region: "foreign", genre: "أكشن / دراما", rating: "8.5", yt: "owK1qxDselE", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4", desc: "جنرال روماني سابق يسعى للانتقام من الإمبراطور الفاسد الذي قتل عائلته." },
+      { id: "b7", title: "Parasite", year: 2019, type: "movie", region: "foreign", genre: "إثارة / دراما", rating: "8.5", yt: "5xH0HfJHsaY", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4", desc: "تتشابك مصائر عائلة فقيرة مع عائلة ثرية في سلسلة أحداث غير متوقعة." },
+      { id: "b8", title: "Spirited Away", year: 2001, type: "movie", region: "foreign", genre: "أنمي / مغامرة", rating: "8.6", yt: "ByXuk9QqQkk", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4", desc: "فتاة صغيرة تدخل عالماً سحرياً تحكمه الأرواح وتبحث عن طريقة لإنقاذ والديها." },
+      { id: "b9", title: "Breaking Bad", year: 2008, type: "tv", region: "foreign", genre: "دراما / إثارة", rating: "9.5", yt: "HhesaQXLuRY", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4", desc: "معلم كيمياء يتحول إلى إمبراطور في عالم الجريمة لتأمين مستقبل عائلته." },
+      { id: "b10", title: "Daha 17 (صيف جاف)", year: 2024, type: "tv", region: "turkish", genre: "دراما تركية", rating: "8.1", yt: "", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4", desc: "دراما تركية شبابية تتناول العلاقات العائلية والتحديات في بلدة ساحلية." },
+      { id: "b11", title: "اسطنبول رأساً على عقب", year: 2025, type: "tv", region: "turkish", genre: "دراما تركية", rating: "8.0", yt: "", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4", desc: "أحداث متشابكة تجمع عائلتين من خلفيتين مختلفتين في قلب إسطنبول." },
+      { id: "b12", title: "بيت بابا", year: 2026, type: "tv", region: "arabic", genre: "دراما / كوميديا", rating: "8.2", yt: "", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4", desc: "مواقف عائلية دافئة وكوميدية تجمع أفراد العائلة تحت سقف واحد." },
+      { id: "b13", title: "الفيل الأزرق", year: 2014, type: "movie", region: "arabic", genre: "إثارة / غموض", rating: "8.0", yt: "", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4", desc: "طبيب نفسي يعود للعمل بعد عزلة طويلة ليجد نفسه أمام قضية غامضة تقلب حياته." },
+      { id: "b14", title: "ولاد رزق 3", year: 2024, type: "movie", region: "arabic", genre: "أكشن / إثارة", rating: "7.9", yt: "", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4", desc: "يعود الإخوة في عملية جديدة مليئة بالمطاردات والمخاطر الكبرى." },
+      { id: "b15", title: "Sinners", year: 2025, type: "movie", region: "foreign", genre: "رعب / إثارة", rating: "7.6", yt: "bKGxHflevuk", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4", desc: "شقيقان يعودان إلى مسقط رأسهما ليجدا شراً غامضاً في انتظارهما." },
+      { id: "b16", title: "The Odyssey", year: 2026, type: "movie", region: "foreign", genre: "مغامرة / دراما", rating: "2026", yt: "", stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4", desc: "ملحمة العودة الأسطورية لأوديسيوس بعد انتهاء حرب طروادة." }
+    ].map((item, i) => ({
+      ...item,
+      poster: makeCover(item.title, item.year, item.genre, item.rating, i, false),
+      backdrop: makeCover(item.title, item.year, item.genre, item.rating, i, true)
+    }));
+
+    let apiKey = localStorage.getItem(STORAGE_KEY_API) || "";
+    let favIds = JSON.parse(localStorage.getItem(STORAGE_KEY_FAV) || "[]");
+    let catalog = [...BUILTIN_ITEMS];
+    let activeCat = "all";
+    let activeGenre = "all";
+    let activeNav = "home";
+    let tmdbPage = 1;
+    let currentItem = null;
+    let srtCues = [];
+
+    const GENRE_MAP = {
+      28: "أكشن", 12: "مغامرة", 16: "أنمي", 35: "كوميديا", 80: "جريمة",
+      18: "دراما", 14: "فانتازيا", 27: "رعب", 9648: "غموض", 10749: "رومانسية",
+      878: "خيال علمي", 53: "إثارة", 36: "تاريخ"
+    };
+
+    function saveFavs() {
+      localStorage.setItem(STORAGE_KEY_FAV, JSON.stringify(favIds));
+    }
+
+    function mapTmdbItem(raw, mediaType) {
+      const type = raw.media_type || mediaType || (raw.first_air_date ? "tv" : "movie");
+      const title = raw.title || raw.name || raw.original_title || raw.original_name || "بدون عنوان";
+      const dateStr = raw.release_date || raw.first_air_date || "";
+      const year = dateStr ? parseInt(dateStr.slice(0, 4), 10) : 2024;
+      const genres = (raw.genre_ids || []).map(id => GENRE_MAP[id]).filter(Boolean);
+      const genreText = genres.length ? genres.slice(0, 2).join(" / ") : (type === "tv" ? "مسلسل" : "فيلم");
+      const rating = raw.vote_average ? raw.vote_average.toFixed(1) : "7.5";
+      const lang = raw.original_language || "";
+      const region = lang === "tr" ? "turkish" : (lang === "ar" ? "arabic" : "foreign");
+
+      return {
+        id: `tmdb_${type}_${raw.id}`,
+        tmdbId: raw.id,
+        title,
+        year,
+        type,
+        region,
+        genre: genreText,
+        rating,
+        yt: "",
+        stream: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
+        desc: raw.overview || "عمل سينمائي متاح مع دعم الترجمة العربية داخل المشغل.",
+        poster: raw.poster_path ? `${TMDB_IMG}${raw.poster_path}` : makeCover(title, year, genreText, rating, raw.id % 6, false),
+        backdrop: raw.backdrop_path ? `${TMDB_BACKDROP}${raw.backdrop_path}` : (raw.poster_path ? `${TMDB_BACKDROP}${raw.poster_path}` : makeCover(title, year, genreText, rating, raw.id % 6, true))
+      };
+    }
+
+    async function fetchTmdbCatalog(page = 1, append = false) {
+      if (!apiKey) return;
+      try {
+        const urls = [
+          `https://api.themoviedb.org/3/trending/all/week?api_key=${encodeURIComponent(apiKey)}&language=ar&page=${page}`,
+          `https://api.themoviedb.org/3/discover/movie?api_key=${encodeURIComponent(apiKey)}&language=ar&primary_release_date.gte=2000-01-01&sort_by=popularity.desc&page=${page}`,
+          `https://api.themoviedb.org/3/discover/tv?api_key=${encodeURIComponent(apiKey)}&language=ar&with_original_language=tr&sort_by=popularity.desc&page=${page}`,
+          `https://api.themoviedb.org/3/discover/tv?api_key=${encodeURIComponent(apiKey)}&language=ar&with_original_language=ar&sort_by=popularity.desc&page=${page}`
+        ];
+        const responses = await Promise.all(urls.map(u => fetch(u).then(r => r.json())));
+        if (responses[0].status_code === 7) {
+          throw new Error("مفتاح TMDB غير صحيح");
+        }
+        const combined = [];
+        responses.forEach((res, idx) => {
+          const defaultType = idx === 1 ? "movie" : (idx >= 2 ? "tv" : null);
+          (res.results || []).forEach(r => combined.push(mapTmdbItem(r, defaultType)));
+        });
+
+        const base = append ? catalog : [];
+        const mapById = new Map(base.map(x => [x.id, x]));
+        combined.forEach(item => mapById.set(item.id, item));
+        catalog = Array.from(mapById.values());
+
+        document.getElementById("openApiBtn").textContent = "TMDB متصل ✓";
+        document.getElementById("openApiBtn").classList.add("connected");
+        document.getElementById("tmdbBanner").style.display = "none";
+        document.getElementById("loadMoreBtn").style.display = "inline-block";
+        renderAll();
+      } catch (err) {
+        alert("تعذر الاتصال بـ TMDB: تأكد من صحة المفتاح أو اتصال الإنترنت.");
+      }
+    }
+
+    async function searchTmdbLive(query) {
+      if (!apiKey || !query.trim()) return;
+      try {
+        const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(apiKey)}&language=ar&query=${encodeURIComponent(query)}`).then(r => r.json());
+        const items = (res.results || [])
+          .filter(r => r.media_type === "movie" || r.media_type === "tv")
+          .map(r => mapTmdbItem(r, r.media_type));
+        if (items.length) {
+          const mapById = new Map(catalog.map(x => [x.id, x]));
+          items.forEach(i => mapById.set(i.id, i));
+          catalog = Array.from(mapById.values());
+          renderAll();
+        }
+      } catch (_) {}
+    }
+
+    async function fetchTmdbTrailer(item) {
+      if (!apiKey || !item.tmdbId) return item.yt || "";
+      try {
+        const res = await fetch(`https://api.themoviedb.org/3/${item.type}/${item.tmdbId}/videos?api_key=${encodeURIComponent(apiKey)}`).then(r => r.json());
+        const vids = res.results || [];
+        const trailer = vids.find(v => v.site === "YouTube" && v.type === "Trailer") || vids.find(v => v.site === "YouTube");
+        return trailer ? trailer.key : "";
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function cardHtml(item) {
+      return `
+        <article class="poster-card" data-id="${escapeXml(item.id)}">
+          <div class="poster-thumb">
+            <img src="${escapeXml(item.poster)}" alt="${escapeXml(item.title)}" loading="lazy" />
+            <span class="rate-tag">★ ${escapeXml(item.rating)}</span>
+            <span class="sub-tag">ترجمة AR</span>
+          </div>
+          <div class="card-name">${escapeXml(item.title)}</div>
+          <div class="card-sub">${item.year} • ${escapeXml(item.genre)}</div>
+        </article>
+      `;
+    }
+
+    function getFilteredList() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      return catalog.filter(item => {
+        const matchQ = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.genre.toLowerCase().includes(q) ||
+          String(item.year).includes(q);
+
+        let matchCat = true;
+        if (activeCat === "movie") matchCat = item.type === "movie";
+        else if (activeCat === "tv") matchCat = item.type === "tv";
+        else if (activeCat === "turkish") matchCat = item.region === "turkish";
+        else if (activeCat === "arabic") matchCat = item.region === "arabic";
+        else if (activeCat === "2000s") matchCat = item.year >= 2000 && item.year <= 2015;
+
+        const matchGenre = activeGenre === "all" || item.genre.includes(activeGenre);
+        return matchQ && matchCat && matchGenre;
+      });
+    }
+
+    function renderAll() {
+      const list = getFilteredList();
+      const heroItem = list[0] || catalog[0];
+      if (heroItem) {
+        document.getElementById("heroImg").src = heroItem.backdrop;
+        document.getElementById("heroTitle").textContent = heroItem.title;
+        document.getElementById("heroMeta").textContent = `${heroItem.year} • ${heroItem.genre} • ★ ${heroItem.rating}`;
+        document.getElementById("heroCard").onclick = () => openItemModal(heroItem.id);
+      }
+
+      const rowTrending = document.getElementById("rowTrending");
+      rowTrending.innerHTML = list.length
+        ? list.slice(0, 20).map(cardHtml).join("")
+        : `<div class="empty-msg">لا توجد نتائج مطابقة لبحثك.</div>`;
+
+      const dramaItems = catalog.filter(i => i.region === "turkish" || i.region === "arabic");
+      document.getElementById("rowDrama").innerHTML = dramaItems.map(cardHtml).join("");
+
+      document.getElementById("gridArchive").innerHTML = list.map(cardHtml).join("");
+    }
+
+    function renderSubView(mode) {
+      const subView = document.getElementById("subView");
+      const mainView = document.getElementById("mainView");
+
+      if (mode === "home" || mode === "movies") {
+        subView.style.display = "none";
+        mainView.style.display = "block";
+        activeCat = mode === "movies" ? "movie" : "all";
+        document.querySelectorAll(".cat-tab").forEach(b => b.classList.toggle("active", b.dataset.cat === activeCat));
+        renderAll();
+        return;
+      }
+
+      mainView.style.display = "none";
+      subView.style.display = "block";
+
+      if (mode === "saved") {
+        const saved = catalog.filter(i => favIds.includes(i.id));
+        subView.innerHTML = `
+          <h2 class="sec-title" style="margin-bottom:14px;">قائمتي المفضلة (${saved.length})</h2>
+          ${saved.length ? `<div class="grid-all">${saved.map(cardHtml).join("")}</div>` : `<div class="empty-msg">لم تضف أي فيلم أو مسلسل إلى قائمتك بعد.</div>`}
+        `;
+      } else if (mode === "local") {
+        subView.innerHTML = `
+          <h2 class="sec-title" style="margin-bottom:12px;">مشغل الأفلام من جهازك + ترجمة عربية (.srt)</h2>
+          <div class="local-attach" style="margin-bottom:14px;">
+            <div>
+              <label>1. اختر ملف الفيلم (MP4 / WebM / MKV):</label>
+              <input type="file" id="standaloneVid" accept="video/*" />
+            </div>
+            <div>
+              <label>2. اختر ملف الترجمة العربية (.srt):</label>
+              <input type="file" id="standaloneSrt" accept=".srt,.vtt,.txt" />
+            </div>
+          </div>
+          <div class="media-stage">
+            <video id="standalonePlayer" controls playsinline></video>
+            <div class="sub-overlay" id="standaloneSub"></div>
+          </div>
+        `;
+        bindLocalPlayer("standaloneVid", "standaloneSrt", "standalonePlayer", "standaloneSub");
+      }
+    }
+
+    function parseSRT(text) {
+      const blocks = text.replace(//g, "").split(/
+\s*
+/);
+      const out = [];
+      for (const b of blocks) {
+        const lines = b.trim().split("
+").filter(Boolean);
+        const idx = lines.findIndex(l => l.includes("-->"));
+        if (idx === -1) continue;
+        const [s, e] = lines[idx].split("-->").map(t => {
+          const p = t.trim().replace(",", ".").split(":");
+          return p.length === 3 ? (+p[0]) * 3600 + (+p[1]) * 60 + parseFloat(p[2]) : 0;
+        });
+        const content = lines.slice(idx + 1).join("
+");
+        if (content) out.push({ start: s, end: e, text: content });
+      }
+      return out;
+    }
+
+    function bindLocalPlayer(vidInputId, srtInputId, videoElId, overlayElId) {
+      const vIn = document.getElementById(vidInputId);
+      const sIn = document.getElementById(srtInputId);
+      const vid = document.getElementById(videoElId);
+      const ov = document.getElementById(overlayElId);
+      let cues = [];
+
+      if (vIn) {
+        vIn.onchange = e => {
+          const f = e.target.files[0];
+          if (!f) return;
+          vid.src = URL.createObjectURL(f);
+          vid.play().catch(() => {});
+        };
+      }
+      if (sIn) {
+        sIn.onchange = e => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => { cues = parseSRT(r.result); };
+          r.readAsText(f, "utf-8");
+        };
+      }
+      if (vid && ov) {
+        vid.ontimeupdate = () => {
+          const now = vid.currentTime;
+          const hit = cues.find(c => now >= c.start && now <= c.end);
+          if (hit) {
+            ov.innerHTML = hit.text.replace(/
+/g, "<br>");
+            ov.style.display = "block";
+          } else {
+            ov.style.display = "none";
+          }
+        };
+      }
+    }
+
+    function playYoutubeInStage(ytKey) {
+      const stage = document.getElementById("mediaStage");
+      if (!ytKey) {
+        playStreamInStage(currentItem.stream);
+        return;
+      }
+      stage.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(ytKey)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+    }
+
+    function playStreamInStage(url) {
+      const stage = document.getElementById("mediaStage");
+      stage.innerHTML = `
+        <video id="modalVideoEl" src="${escapeXml(url)}" controls autoplay playsinline></video>
+        <div class="sub-overlay" id="modalSubOverlay"></div>
+      `;
+      bindLocalPlayer("modalVideoInput", "modalSrtInput", "modalVideoEl", "modalSubOverlay");
+    }
+
+    async function openItemModal(id) {
+      const item = catalog.find(i => i.id === id);
+      if (!item) return;
+      currentItem = item;
+      document.getElementById("modalTitle").textContent = `${item.title} (${item.year})`;
+      document.getElementById("modalDesc").textContent = item.desc;
+      updateFavBtn();
+      document.getElementById("playerModal").classList.add("open");
+
+      const ytKey = item.yt || await fetchTmdbTrailer(item);
+      item.yt = ytKey;
+      if (ytKey) playYoutubeInStage(ytKey);
+      else playStreamInStage(item.stream);
+    }
+
+    function updateFavBtn() {
+      if (!currentItem) return;
+      const isFav = favIds.includes(currentItem.id);
+      document.getElementById("btnFav").textContent = isFav ? "❤️ في قائمتي" : "🤍 أضف لقائمتي";
+    }
+
+    // Event Delegation for Poster Cards
+    document.addEventListener("click", e => {
+      const card = e.target.closest(".poster-card");
+      if (card) openItemModal(card.dataset.id);
+    });
+
+    // Category Tabs
+    document.getElementById("catTabs").addEventListener("click", e => {
+      const btn = e.target.closest(".cat-tab");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      document.querySelectorAll(".cat-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderSubView("home");
+    });
+
+    // Genre Pills
+    document.getElementById("genrePills").addEventListener("click", e => {
+      const pill = e.target.closest(".pill");
+      if (!pill) return;
+      activeGenre = pill.dataset.genre;
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      renderAll();
+    });
+
+    // Bottom Navigation
+    document.querySelector(".bottom-nav").addEventListener("click", e => {
+      const btn = e.target.closest(".nav-btn");
+      if (!btn) return;
+      activeNav = btn.dataset.nav;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderSubView(activeNav);
+    });
+
+    // Search
+    document.getElementById("searchInput").addEventListener("input", () => {
+      if (activeNav !== "home" && activeNav !== "movies") renderSubView("home");
+      renderAll();
+    });
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      const q = document.getElementById("searchInput").value;
+      renderAll();
+      searchTmdbLive(q);
+    });
+
+    // Modal Buttons
+    document.getElementById("closeModalBtn").onclick = () => {
+      document.getElementById("playerModal").classList.remove("open");
+      document.getElementById("mediaStage").innerHTML = "";
+    };
+    document.getElementById("btnTrailer").onclick = () => {
+      if (currentItem) playYoutubeInStage(currentItem.yt);
+    };
+    document.getElementById("btnFreeStream").onclick = () => {
+      if (currentItem) playStreamInStage(currentItem.stream);
+    };
+    document.getElementById("btnFav").onclick = () => {
+      if (!currentItem) return;
+      if (favIds.includes(currentItem.id)) {
+        favIds = favIds.filter(x => x !== currentItem.id);
+      } else {
+        favIds.push(currentItem.id);
+      }
+      saveFavs();
+      updateFavBtn();
+    };
+
+    // API Key Modal
+    const apiModal = document.getElementById("apiModal");
+    document.getElementById("openApiBtn").onclick = () => {
+      document.getElementById("apiKeyInput").value = apiKey;
+      apiModal.classList.add("open");
+    };
+    document.getElementById("bannerApiBtn").onclick = () => {
+      document.getElementById("apiKeyInput").value = apiKey;
+      apiModal.classList.add("open");
+    };
+    document.getElementById("closeApiModal").onclick = () => apiModal.classList.remove("open");
+    document.getElementById("saveApiBtn").onclick = () => {
+      apiKey = document.getElementById("apiKeyInput").value.trim();
+      localStorage.setItem(STORAGE_KEY_API, apiKey);
+      document.getElementById("apiFeedback").textContent = "جاري جلب الأفلام والمسلسلات...";
+      tmdbPage = 1;
+      fetchTmdbCatalog(1, false).then(() => {
+        apiModal.classList.remove("open");
+      });
+    };
+    document.getElementById("clearApiBtn").onclick = () => {
+      apiKey = "";
+      localStorage.removeItem(STORAGE_KEY_API);
+      catalog = [...BUILTIN_ITEMS];
+      document.getElementById("openApiBtn").textContent = "ربط TMDB";
+      document.getElementById("openApiBtn").classList.remove("connected");
+      document.getElementById("tmdbBanner").style.display = "flex";
+      document.getElementById("loadMoreBtn").style.display = "none";
+      apiModal.classList.remove("open");
+      renderAll();
+    };
+
+    document.getElementById("loadMoreBtn").onclick = () => {
+      tmdbPage += 1;
+      fetchTmdbCatalog(tmdbPage, true);
+    };
+
+    // Init
+    renderAll();
+    if (apiKey) fetchTmdbCatalog(1, false);
+  </script>
+</body>
+</html>
