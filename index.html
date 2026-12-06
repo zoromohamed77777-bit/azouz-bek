@@ -355,7 +355,8 @@
       const rd = new FileReader();
       rd.onload = () => {
         cues = [];
-        const blocks = rd.result.replace(//g, "").split(/
+        const blocks = rd.result.replace(/
+/g, "").split(/
 \s*
 /);
         blocks.forEach(b => {
