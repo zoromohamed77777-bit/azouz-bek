@@ -811,7 +811,8 @@
 
     function srtToVtt(srtText) {
       const cleaned = srtText
-        .replace(/+/g, "")
+        .replace(/
++/g, "")
         .replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, "$1.$2");
       return "WEBVTT
 
