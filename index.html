@@ -415,7 +415,8 @@
     }
 
     function parseSRT(text) {
-      const blocks = text.replace(//g, "").split(/
+      const blocks = text.replace(/
+/g, "").split(/
 \s*
 /);
       const list = [];
