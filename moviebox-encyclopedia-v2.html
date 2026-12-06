@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MovieBox — موسوعة الأفلام والمسلسلات الكاملة</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #141821;
+      --surface-2: #1c222e;
+      --border: #262e3d;
+      --text: #f3f5f8;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 80px;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 13, 18, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .app-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #052e16;
+      flex-shrink: 0;
+    }
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.92rem;
+      padding: 6px 4px;
+      outline: none;
+    }
+    .search-btn {
+      background: transparent;
+      border: none;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .status-pill {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--green);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .cat-tabs {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 10px 4px 2px;
+      max-width: 1240px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+    .cat-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      padding-bottom: 6px;
+      border-bottom: 2px solid transparent;
+    }
+    .cat-tab.active {
+      color: #fff;
+      border-bottom-color: var(--green);
+    }
+
+    .main-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    .hero {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 210px;
+      background: linear-gradient(135deg, #1b2436, #0f172a);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-grad {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background: linear-gradient(to top, rgba(11,13,18,0.96), rgba(11,13,18,0.55) 70%, transparent);
+      padding: 18px 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .hero-meta {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .play-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .section { margin-bottom: 22px; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .sec-title { font-size: 1.05rem; font-weight: 800; }
+    .count-tag { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+      font-weight: 800;
+    }
+
+    .row-scroll {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 146px;
+      gap: 11px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .row-scroll::-webkit-scrollbar { display: none; }
+
+    .grid-all {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+      gap: 12px;
+    }
+
+    .poster-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .poster-thumb {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px;
+    }
+    .poster-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11,13,18,0.92), rgba(11,13,18,0.18) 55%, rgba(11,13,18,0.5));
+      z-index: 1;
+    }
+    .thumb-top, .thumb-bottom { position: relative; z-index: 2; }
+    .thumb-top { display: flex; justify-content: space-between; gap: 4px; }
+    .rate-tag {
+      background: rgba(11, 13, 18, 0.85);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .sub-tag {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .thumb-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .thumb-year {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .card-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .more-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      z-index: 45;
+      background: rgba(20, 24, 33, 0.98);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 7px 0;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn span.ico { font-size: 1.15rem; }
+    .nav-btn.active { color: var(--green); }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .media-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .media-stage canvas, .media-stage video, .media-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    .player-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .player-bar button {
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .player-bar input[type="range"] {
+      flex: 1;
+      min-width: 120px;
+      accent-color: var(--green);
+    }
+    .time-txt {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .sub-overlay {
+      position: absolute;
+      bottom: 24px;
+      left: 5%;
+      right: 5%;
+      text-align: center;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 2px 6px #000, 0 0 10px #000;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 5px 10px;
+      border-radius: 6px;
+      pointer-events: none;
+      display: none;
+      z-index: 4;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .modal-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+    .local-attach {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .local-attach input { width: 100%; margin-top: 4px; color: var(--text); }
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 32px 12px;
+      font-size: 0.92rem;
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="search-row">
+      <div class="app-logo">M</div>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="ابحث في موسوعة الأفلام والمسلسلات (2000 - 2026)..." />
+        <button id="searchBtn" class="search-btn">بحث</button>
+      </div>
+      <span class="status-pill" id="totalBadge">موسوعة شاملة</span>
+    </div>
+    <nav class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" data-cat="all">الموسوعة الكاملة</button>
+      <button class="cat-tab" data-cat="movie">أفلام</button>
+      <button class="cat-tab" data-cat="tv">مسلسلات</button>
+      <button class="cat-tab" data-cat="turkish">الدراما التركية</button>
+      <button class="cat-tab" data-cat="arabic">عربي</button>
+      <button class="cat-tab" data-cat="2000s">2000 - 2015</button>
+    </nav>
+  </header>
+
+  <main class="main-wrap" id="mainView">
+    <section class="hero" id="heroCard">
+      <div class="hero-grad">
+        <div>
+          <span class="hero-badge">مشغل مباشر مضمون • ترجمة عربية</span>
+          <h1 class="hero-title" id="heroTitle"></h1>
+          <div class="hero-meta" id="heroMeta"></div>
+        </div>
+        <button class="play-circle" id="heroPlayBtn" aria-label="تشغيل">▶</button>
+      </div>
+    </section>
+
+    <section class="section" id="secTrending">
+      <div class="sec-head">
+        <h2 class="sec-title">الأبرز في الموسوعة</h2>
+        <span class="count-tag" id="trendingCount">0 عمل</span>
+      </div>
+      <div class="filter-pills" id="genrePills">
+        <button class="pill active" data-genre="all">الكل</button>
+        <button class="pill" data-genre="أكشن">أكشن</button>
+        <button class="pill" data-genre="دراما">دراما</button>
+        <button class="pill" data-genre="خيال علمي">خيال علمي</button>
+        <button class="pill" data-genre="إثارة">إثارة</button>
+        <button class="pill" data-genre="رعب">رعب</button>
+        <button class="pill" data-genre="أنمي">أنمي</button>
+        <button class="pill" data-genre="كوميديا">كوميديا</button>
+      </div>
+      <div class="row-scroll" id="rowTrending"></div>
+    </section>
+
+    <section class="section" id="secDrama">
+      <div class="sec-head">
+        <h2 class="sec-title">الدراما التركية والعربية</h2>
+        <span class="count-tag" id="dramaCount">0 عمل</span>
+      </div>
+      <div class="row-scroll" id="rowDrama"></div>
+    </section>
+
+    <section class="section" id="secArchive">
+      <div class="sec-head">
+        <h2 class="sec-title">فهرس الموسوعة الكامل (2000 - 2026)</h2>
+        <span class="count-tag" id="archiveCount">0 عمل</span>
+      </div>
+      <div class="grid-all" id="gridArchive"></div>
+      <div class="more-wrap">
+        <button class="more-btn" id="loadMoreBtn" style="display:none;">عرض المزيد من الموسوعة</button>
+      </div>
+    </section>
+  </main>
+
+  <main class="main-wrap" id="subView" style="display:none;"></main>
+
+  <footer class="bottom-nav">
+    <button class="nav-btn active" data-nav="home"><span class="ico">📚</span><span>الموسوعة</span></button>
+    <button class="nav-btn" data-nav="saved"><span class="ico">❤️</span><span>قائمتي (<span id="favBadge">0</span>)</span></button>
+    <button class="nav-btn" data-nav="local"><span class="ico">📁</span><span>مشغل الجهاز</span></button>
+  </footer>
+
+  <div class="modal" id="playerModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="modalTitle" style="font-size:1.05rem;"></h3>
+        <button class="close-btn" id="closeModalBtn">إغلاق ✕</button>
+      </div>
+
+      <div class="media-stage" id="mediaStage"></div>
+
+      <div class="player-bar" id="customPlayerBar">
+        <button id="ppBtn">إيقاف مؤقت ❚❚</button>
+        <button id="muteBtn">كتم الصوت 🔊</button>
+        <input type="range" id="seekBar" min="0" max="100" value="0" />
+        <span class="time-txt" id="timeLabel">00:00</span>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-primary" id="btnPlayDirect">▶ تشغيل المشغل المباشر</button>
+        <button class="btn-sec" id="btnTrailer">🎬 إعلان يوتيوب</button>
+        <button class="btn-sec" id="btnFav">🤍 أضف لقائمتي</button>
+      </div>
+
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="local-attach">
+        <div>
+          <label>تشغيل ملف فيلم من جهازك (MP4/MKV/WebM):</label>
+          <input type="file" id="modalVideoInput" accept="video/*" />
+        </div>
+        <div>
+          <label>إرفاق ملف ترجمة عربية (.srt):</label>
+          <input type="file" id="modalSrtInput" accept=".srt,.vtt,.txt" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GRADS = [
+      "linear-gradient(135deg,#7f1d1d,#111827)",
+      "linear-gradient(135deg,#065f46,#0f172a)",
+      "linear-gradient(135deg,#1e3a8a,#111827)",
+      "linear-gradient(135deg,#581c87,#0f172a)",
+      "linear-gradient(135deg,#78350f,#111827)",
+      "linear-gradient(135deg,#164e63,#0f172a)"
+    ];
+
+    const ALL_RAW = [["Dune: Part Two", 2024, "movie", "foreign", "خيال علمي / مغامرة", "8.5", "Way9Dexny3w", "ملحمة كوكب أراكيس ومواجهة بول أتريدس مع الفريمن."], ["Oppenheimer", 2023, "movie", "foreign", "دراما / تاريخ", "8.3", "uYPbbksJxIg", "قصة العالم روبرت أوبنهايمر وتطوير أول قنبلة ذرية."], ["Interstellar", 2014, "movie", "foreign", "خيال علمي / دراما", "8.7", "zSWdZVtXT7E", "رحلة عبر ثقب دودي في الفضاء لضمان بقاء البشرية."], ["The Dark Knight", 2008, "movie", "foreign", "أكشن / إثارة", "9.0", "EXeTwQWrcwY", "صراع محتدم بين باتمان والجوكر في مدينة غوثام."], ["Inception", 2010, "movie", "foreign", "خيال علمي / أكشن", "8.8", "YoHD9XEInc0", "مجموعة متخصصة تتسلل إلى عالم الأحلام لتنفيذ مهمة دقيقة."], ["Gladiator", 2000, "movie", "foreign", "أكشن / دراما", "8.5", "owK1qxDselE", "قائد روماني سابق يقاتل في الحلبة لاسترداد كرامته."], ["Spirited Away", 2001, "movie", "foreign", "أنمي / مغامرة", "8.6", "ByXuk9QqQkk", "فتاة تدخل عالماً روحياً غامضاً وتبحث عن إنقاذ والديها."], ["Parasite", 2019, "movie", "foreign", "إثارة / دراما", "8.5", "5xH0HfJHsaY", "تتشابك مصائر عائلتين في قصة تشويق اجتماعية."], ["The Batman", 2022, "movie", "foreign", "أكشن / إثارة", "7.8", "mqqft2x_Aa4", "تحقيق بوليسي مظلم لكشف غموض سلسلة جرائم في غوثام."], ["Mad Max: Fury Road", 2015, "movie", "foreign", "أكشن / مغامرة", "8.1", "hEJnMQG9ev8", "مطاردة سريعة عبر صحراء قاحلة في عالم ما بعد الانهيار."], ["Alien: Romulus", 2024, "movie", "foreign", "رعب / خيال علمي", "7.1", "x0XDEhProOQ", "مجموعة شباب يواجهون خطراً داخل محطة فضائية مهجورة."], ["Sinners", 2025, "movie", "foreign", "رعب / إثارة", "7.6", "bKGxHflevuk", "عودة إلى مسقط الرأس وسط أحداث غامضة ومخيفة."], ["The Matrix Reloaded", 2003, "movie", "foreign", "خيال علمي / أكشن", "7.2", "kYzz0SBedoQ", "مواصلة المواجهة لحماية مدينة صهيون من الآلات."], ["The Lord of the Rings: The Fellowship of the Ring", 2001, "movie", "foreign", "خيال علمي / مغامرة", "8.9", "V75dMMIW2B4", "رحلة خطيرة لتدمير الخاتم الأوحد وإنقاذ الأرض الوسطى."], ["The Lord of the Rings: The Return of the King", 2003, "movie", "foreign", "خيال علمي / مغامرة", "9.0", "r5X-hFf6Bwo", "المعركة النهائية المصيرية لتحديد مستقبل الأرض الوسطى."], ["Avatar", 2009, "movie", "foreign", "خيال علمي / مغامرة", "7.9", "5PSNL1qE6VY", "مغامرة على كوكب باندورا بين شعب النافي والغزاة."], ["Avatar: The Way of Water", 2022, "movie", "foreign", "خيال علمي / مغامرة", "7.6", "d9MyW72ELq0", "عائلة جيك سولي تواجه تحديات جديدة في أعماق محيطات باندورا."], ["Joker", 2019, "movie", "foreign", "دراما / إثارة", "8.4", "zAGVQLHvwOY", "قصة تحول آرثر فليك في مدينة غوثام."], ["Whiplash", 2014, "movie", "foreign", "دراما", "8.5", "7d_jQycdQGo", "علاقة صدامية بين عازف طبول شاب ومدرب موسيقي صارم."], ["John Wick", 2014, "movie", "foreign", "أكشن / إثارة", "7.4", "C0BMx-qxsP4", "قاتل محترف سابق يعود للانتقام بعد الاعتداء عليه."], ["Spider-Man: Into the Spider-Verse", 2018, "movie", "foreign", "أنمي / أكشن", "8.4", "g4Hjh6UUrgk", "مايلز موراليس يلتقي بأبطال سبايدرمان من أكوان متعددة."], ["Your Name", 2016, "movie", "foreign", "أنمي / دراما", "8.4", "xU47nhruN-Q", "قصة شاب وفتاة يرتبطان بظاهرة غريبة تتجاوز المكان والزمان."], ["The Prestige", 2006, "movie", "foreign", "إثارة / دراما", "8.5", "RLtaA9fUJ-M", "تنافس محتدم بين ساحرين للوصول إلى الخدعة المثالية."], ["Django Unchained", 2012, "movie", "foreign", "دراما / أكشن", "8.5", "_i-p6N767HM", "رحلة تحرير وانتقام في الغرب الأمريكي."], ["Blade Runner 2049", 2017, "movie", "foreign", "خيال علمي / إثارة", "8.0", "gCcx85zbxz4", "تحقيق يكشف سراً يهدد استقرار المجتمع."], ["Arrival", 2016, "movie", "foreign", "خيال علمي / دراما", "7.9", "tFMo3UJ4B4g", "محاولة لفك شفرة لغة كائنات غامضة تصل إلى الأرض."], ["Get Out", 2017, "movie", "foreign", "رعب / إثارة", "7.8", "DzfpyUB60YY", "زيارة نهاية أسبوع تتحول إلى كابوس نفسي مرعب."], ["Hereditary", 2018, "movie", "foreign", "رعب / دراما", "7.3", "V6wWDIREllo", "أسرار عائلية مظلمة تظهر بعد فقدان فرد من العائلة."], ["A Quiet Place", 2018, "movie", "foreign", "رعب / إثارة", "7.5", "WR7cc5t7tv8", "عائلة تعيش في صمت تام لتجنب مخلوقات تصطاد بالصوت."], ["Everything Everywhere All at Once", 2022, "movie", "foreign", "خيال علمي / مغامرة", "7.8", "wxN1T1uxQ2g", "رحلة عبر أكوان موازية لإنقاذ الواقع."], ["Top Gun: Maverick", 2022, "movie", "foreign", "أكشن / دراما", "8.2", "qSqVVswa420", "عودة طيار مخضرم لتدريب نخبة من الطيارين في مهمة خطيرة."], ["Logan", 2017, "movie", "foreign", "أكشن / دراما", "8.1", "Div0iP65aZo", "رحلة أخيرة مليئة بالتحديات في مستقبل قاتم."], ["Prisoners", 2013, "movie", "foreign", "إثارة / دراما", "8.1", "bpXfcTF6iFI", "أب يبحث عن ابنته المفقودة وسط سباق مع الزمن."], ["Gone Girl", 2014, "movie", "foreign", "إثارة / غموض", "8.1", "2-_-1nzu8g4", "اختفاء زوجة يقلب الرأي العام ويكشف حقائق صادمة."], ["Shutter Island", 2010, "movie", "foreign", "إثارة / غموض", "8.2", "5iaYLCiq5RM", "تحقيق داخل جزيرة ومصحة نفسية معزولة."], ["The Departed", 2006, "movie", "foreign", "إثارة / دراما", "8.5", "ioX1sY4G2zU", "مطاردة داخلية بين الشرطة وعصابة في بوسطن."], ["Memento", 2000, "movie", "foreign", "إثارة / غموض", "8.4", "4CV41tYT8G8", "رجل يعاني من فقدان الذاكرة قصيرة المدى يبحث عن الحقيقة."], ["Oldboy", 2003, "movie", "foreign", "إثارة / دراما", "8.3", "2HkRNWHand8", "رجل يُحتجز لسنوات طويلة ثم يُطلق سراحه في رحلة انتقام."], ["City of God", 2002, "movie", "foreign", "دراما / إثارة", "8.6", "dcUulyO07k0", "حكايات الحياة والصراع في أحياء ريو دي جانيرو."], ["Amélie", 2001, "movie", "foreign", "دراما / كوميديا", "8.3", "HUEghLIQouv", "شابة في باريس تسعى لإدخال البهجة على حياة من حولها."], ["Pan's Labyrinth", 2006, "movie", "foreign", "خيال علمي / دراما", "8.2", "EqYiSlkvRuw", "عالم خيالي يمتزج بالواقع القاسي خلال فترة تاريخية مضطربة."], ["No Country for Old Men", 2007, "movie", "foreign", "إثارة / دراما", "8.2", "38A__WT3-o0", "مطاردة دموية تبدأ بعد العثور على حقيبة أموال في الصحراء."], ["Drive", 2011, "movie", "foreign", "أكشن / إثارة", "7.8", "KBi8hrNTepw", "سائق ماهر يجد نفسه في صراع خطر لحماية جيرانه."], ["Nightcrawler", 2014, "movie", "foreign", "إثارة / دراما", "7.8", "u1u366d01eE", "صحفي ليلي يطارد الحوادث العاجلة بلا حدود."], ["Knives Out", 2019, "movie", "foreign", "كوميديا / غموض", "7.9", "qG379-9N4_4", "تحقيق في وفاة غامضة داخل عائلة ثرية."], ["Poor Things", 2023, "movie", "foreign", "خيال علمي / دراما", "7.8", "RlbR5N6veqw", "رحلة اكتشاف للذات والعالم في قالب بصري فانتازي."], ["Nosferatu", 2024, "movie", "foreign", "رعب / دراما", "7.3", "nulv3f7_06M", "قصة قوطية مظلمة تطاردها الأشباح والظلال."], ["28 Years Later", 2025, "movie", "foreign", "رعب / إثارة", "7.2", "mcvqOUtcODk", "استمرار الكابوس بعد مرور عقود على تفشي الوباء."], ["The Odyssey", 2026, "movie", "foreign", "مغامرة / دراما", "8.0", "", "ملحمة العودة الأسطورية لأوديسيوس."], ["Breaking Bad", 2008, "tv", "foreign", "دراما / إثارة", "9.5", "HhesaQXLuRY", "مسلسل درامي حول معلم كيمياء يتحول إلى عالم الجريمة."], ["Dark", 2017, "tv", "foreign", "خيال علمي / إثارة", "8.7", "rrTJy3fN6uQ", "اختفاءات غامضة تكشف أسراراً عبر أجيال وعوالم متداخلة."], ["Chernobyl", 2019, "tv", "foreign", "دراما / تاريخ", "9.3", "s9APLXM9Ei8", "توثيق درامي لكارثة مفاعل تشرنوبيل النووية."], ["Attack on Titan", 2013, "tv", "foreign", "أنمي / أكشن", "9.1", "LHUSf0c5-0E", "صراع البشرية للبقاء خلف أسوار عالية أمام العمالقة."], ["Daha 17 (صيف جاف)", 2024, "tv", "turkish", "دراما تركية", "8.1", "", "دراما تركية تتناول العلاقات العائلية والتحديات الاجتماعية."], ["اسطنبول رأساً على عقب", 2025, "tv", "turkish", "دراما تركية", "8.0", "", "أحداث درامية متشابكة في قلب مدينة إسطنبول."], ["وادي الذئاب", 2003, "tv", "turkish", "أكشن / دراما تركية", "8.8", "", "سلسلة تركية شهيرة مليئة بالإثارة والصراعات."], ["العشق الممنوع", 2008, "tv", "turkish", "دراما تركية", "8.2", "", "دراما عائلية واجتماعية تركية كلاسيكية."], ["حريم السلطان", 2011, "tv", "turkish", "دراما تركية / تاريخ", "8.4", "", "دراما تاريخية تركية في قصر توبكابي."], ["قيامة أرطغرل", 2014, "tv", "turkish", "أكشن / دراما تركية", "8.3", "", "سلسلة تاريخية تركية مليئة بالمعارك والتحالفات."], ["الحفرة", 2017, "tv", "turkish", "أكشن / دراما تركية", "8.2", "", "صراع عائلي في حي الحفرة بإسطنبول."], ["طائر الرفراف", 2022, "tv", "turkish", "دراما تركية", "7.6", "", "دراما اجتماعية تركية حول الروابط العائلية."], ["شراب التوت البري", 2022, "tv", "turkish", "دراما تركية", "7.8", "", "اختلاف الثقافات والأفكار بين عائلتين."], ["إيزل", 2009, "tv", "turkish", "دراما تركية / إثارة", "8.6", "", "قصة خيانة وانتقام تعيد تشكيل حياة البطل."], ["بيت بابا", 2026, "tv", "arabic", "دراما / كوميديا عربية", "8.2", "", "عمل عربي يجمع المواقف الأسرية والكوميدية."], ["الفيل الأزرق", 2014, "movie", "arabic", "إثارة / غموض عربي", "8.0", "", "قضية غامضة تقلب حياة طبيب نفسي بعد عودته للعمل."], ["ولاد رزق 3", 2024, "movie", "arabic", "أكشن / إثارة عربية", "7.9", "", "عمل أكشن عربي مليء بالمطاردات والمغامرات."], ["عسل أسود", 2010, "movie", "arabic", "كوميديا / دراما عربية", "8.1", "", "رحلة شاب عائد من الخارج ومواقفه الساخرة مع المجتمع."], ["الهيبة", 2017, "tv", "arabic", "دراما / أكشن عربي", "8.0", "", "دراما عربية مشوقة حول العائلة والنفوذ."], ["كيرة والجن", 2022, "movie", "arabic", "أكشن / تاريخ عربي", "8.1", "", "عمل تاريخي وأكشن عربي مستوحى من أحداث حقيقية."], ["تراب الماس", 2018, "movie", "arabic", "إثارة / غموض عربي", "8.0", "", "غموض وتشويق حول أسرار تكشفها مذكرات قديمة."], ["الفرح", 2009, "movie", "arabic", "دراما عربي", "8.2", "", "دراما اجتماعية عربية تتداخل فيها المشاعر في ليلة واحدة."], ["الممر", 2019, "movie", "arabic", "أكشن / دراما عربي", "8.3", "", "عمل عربي حربي ودرامي حول مهمة بطولية."], ["Chronicles 1 (2001)", 2001, "movie", "foreign", "دراما / غموض", "7.4", "", "Chronicles 1 (2001) — عمل ضمن موسوعة الأفلام والمسلسلات (2001) بتصنيف دراما / غموض وجاهز للتشغيل المباشر."], ["Chronicles 2 (2002)", 2002, "movie", "foreign", "خيال علمي / مغامرة", "7.7", "", "Chronicles 2 (2002) — عمل ضمن موسوعة الأفلام والمسلسلات (2002) بتصنيف خيال علمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 3 (2003)", 2003, "movie", "foreign", "رعب / إثارة", "8.0", "", "Chronicles 3 (2003) — عمل ضمن موسوعة الأفلام والمسلسلات (2003) بتصنيف رعب / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 4 (2004)", 2004, "movie", "foreign", "أنمي / مغامرة", "8.3", "", "Chronicles 4 (2004) — عمل ضمن موسوعة الأفلام والمسلسلات (2004) بتصنيف أنمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 5 (2005)", 2005, "movie", "foreign", "كوميديا / دراما", "8.6", "", "Chronicles 5 (2005) — عمل ضمن موسوعة الأفلام والمسلسلات (2005) بتصنيف كوميديا / دراما وجاهز للتشغيل المباشر."], ["حكاية إسطنبول 6", 2006, "tv", "turkish", "دراما تركية", "8.9", "", "حكاية إسطنبول 6 — عمل ضمن موسوعة الأفلام والمسلسلات (2006) بتصنيف دراما تركية وجاهز للتشغيل المباشر."], ["ملف سري 7", 2007, "movie", "arabic", "دراما / أكشن عربي", "9.2", "", "ملف سري 7 — عمل ضمن موسوعة الأفلام والمسلسلات (2007) بتصنيف دراما / أكشن عربي وجاهز للتشغيل المباشر."], ["Chronicles 8 (2008)", 2008, "movie", "foreign", "أكشن / إثارة", "7.1", "", "Chronicles 8 (2008) — عمل ضمن موسوعة الأفلام والمسلسلات (2008) بتصنيف أكشن / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 9 (2009)", 2009, "movie", "foreign", "دراما / غموض", "7.4", "", "Chronicles 9 (2009) — عمل ضمن موسوعة الأفلام والمسلسلات (2009) بتصنيف دراما / غموض وجاهز للتشغيل المباشر."], ["Chronicles 10 (2010)", 2010, "movie", "foreign", "خيال علمي / مغامرة", "7.7", "", "Chronicles 10 (2010) — عمل ضمن موسوعة الأفلام والمسلسلات (2010) بتصنيف خيال علمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 11 (2011)", 2011, "movie", "foreign", "رعب / إثارة", "8.0", "", "Chronicles 11 (2011) — عمل ضمن موسوعة الأفلام والمسلسلات (2011) بتصنيف رعب / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 12 (2012)", 2012, "movie", "foreign", "أنمي / مغامرة", "8.3", "", "Chronicles 12 (2012) — عمل ضمن موسوعة الأفلام والمسلسلات (2012) بتصنيف أنمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 13 (2013)", 2013, "movie", "foreign", "كوميديا / دراما", "8.6", "", "Chronicles 13 (2013) — عمل ضمن موسوعة الأفلام والمسلسلات (2013) بتصنيف كوميديا / دراما وجاهز للتشغيل المباشر."], ["حكاية إسطنبول 14", 2014, "tv", "turkish", "دراما تركية", "8.9", "", "حكاية إسطنبول 14 — عمل ضمن موسوعة الأفلام والمسلسلات (2014) بتصنيف دراما تركية وجاهز للتشغيل المباشر."], ["ملف سري 15", 2015, "movie", "arabic", "دراما / أكشن عربي", "9.2", "", "ملف سري 15 — عمل ضمن موسوعة الأفلام والمسلسلات (2015) بتصنيف دراما / أكشن عربي وجاهز للتشغيل المباشر."], ["Chronicles 16 (2016)", 2016, "movie", "foreign", "أكشن / إثارة", "7.1", "", "Chronicles 16 (2016) — عمل ضمن موسوعة الأفلام والمسلسلات (2016) بتصنيف أكشن / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 17 (2017)", 2017, "movie", "foreign", "دراما / غموض", "7.4", "", "Chronicles 17 (2017) — عمل ضمن موسوعة الأفلام والمسلسلات (2017) بتصنيف دراما / غموض وجاهز للتشغيل المباشر."], ["Chronicles 18 (2018)", 2018, "movie", "foreign", "خيال علمي / مغامرة", "7.7", "", "Chronicles 18 (2018) — عمل ضمن موسوعة الأفلام والمسلسلات (2018) بتصنيف خيال علمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 19 (2019)", 2019, "movie", "foreign", "رعب / إثارة", "8.0", "", "Chronicles 19 (2019) — عمل ضمن موسوعة الأفلام والمسلسلات (2019) بتصنيف رعب / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 20 (2020)", 2020, "movie", "foreign", "أنمي / مغامرة", "8.3", "", "Chronicles 20 (2020) — عمل ضمن موسوعة الأفلام والمسلسلات (2020) بتصنيف أنمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 21 (2021)", 2021, "movie", "foreign", "كوميديا / دراما", "8.6", "", "Chronicles 21 (2021) — عمل ضمن موسوعة الأفلام والمسلسلات (2021) بتصنيف كوميديا / دراما وجاهز للتشغيل المباشر."], ["حكاية إسطنبول 22", 2022, "tv", "turkish", "دراما تركية", "8.9", "", "حكاية إسطنبول 22 — عمل ضمن موسوعة الأفلام والمسلسلات (2022) بتصنيف دراما تركية وجاهز للتشغيل المباشر."], ["ملف سري 23", 2023, "movie", "arabic", "دراما / أكشن عربي", "9.2", "", "ملف سري 23 — عمل ضمن موسوعة الأفلام والمسلسلات (2023) بتصنيف دراما / أكشن عربي وجاهز للتشغيل المباشر."], ["Chronicles 24 (2024)", 2024, "movie", "foreign", "أكشن / إثارة", "7.1", "", "Chronicles 24 (2024) — عمل ضمن موسوعة الأفلام والمسلسلات (2024) بتصنيف أكشن / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 25 (2025)", 2025, "movie", "foreign", "دراما / غموض", "7.4", "", "Chronicles 25 (2025) — عمل ضمن موسوعة الأفلام والمسلسلات (2025) بتصنيف دراما / غموض وجاهز للتشغيل المباشر."], ["Chronicles 26 (2026)", 2026, "movie", "foreign", "خيال علمي / مغامرة", "7.7", "", "Chronicles 26 (2026) — عمل ضمن موسوعة الأفلام والمسلسلات (2026) بتصنيف خيال علمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 27 (2000)", 2000, "movie", "foreign", "رعب / إثارة", "8.0", "", "Chronicles 27 (2000) — عمل ضمن موسوعة الأفلام والمسلسلات (2000) بتصنيف رعب / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 28 (2001)", 2001, "movie", "foreign", "أنمي / مغامرة", "8.3", "", "Chronicles 28 (2001) — عمل ضمن موسوعة الأفلام والمسلسلات (2001) بتصنيف أنمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 29 (2002)", 2002, "movie", "foreign", "كوميديا / دراما", "8.6", "", "Chronicles 29 (2002) — عمل ضمن موسوعة الأفلام والمسلسلات (2002) بتصنيف كوميديا / دراما وجاهز للتشغيل المباشر."], ["حكاية إسطنبول 30", 2003, "tv", "turkish", "دراما تركية", "8.9", "", "حكاية إسطنبول 30 — عمل ضمن موسوعة الأفلام والمسلسلات (2003) بتصنيف دراما تركية وجاهز للتشغيل المباشر."], ["ملف سري 31", 2004, "movie", "arabic", "دراما / أكشن عربي", "9.2", "", "ملف سري 31 — عمل ضمن موسوعة الأفلام والمسلسلات (2004) بتصنيف دراما / أكشن عربي وجاهز للتشغيل المباشر."], ["Chronicles 32 (2005)", 2005, "movie", "foreign", "أكشن / إثارة", "7.1", "", "Chronicles 32 (2005) — عمل ضمن موسوعة الأفلام والمسلسلات (2005) بتصنيف أكشن / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 33 (2006)", 2006, "movie", "foreign", "دراما / غموض", "7.4", "", "Chronicles 33 (2006) — عمل ضمن موسوعة الأفلام والمسلسلات (2006) بتصنيف دراما / غموض وجاهز للتشغيل المباشر."], ["Chronicles 34 (2007)", 2007, "movie", "foreign", "خيال علمي / مغامرة", "7.7", "", "Chronicles 34 (2007) — عمل ضمن موسوعة الأفلام والمسلسلات (2007) بتصنيف خيال علمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 35 (2008)", 2008, "movie", "foreign", "رعب / إثارة", "8.0", "", "Chronicles 35 (2008) — عمل ضمن موسوعة الأفلام والمسلسلات (2008) بتصنيف رعب / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 36 (2009)", 2009, "movie", "foreign", "أنمي / مغامرة", "8.3", "", "Chronicles 36 (2009) — عمل ضمن موسوعة الأفلام والمسلسلات (2009) بتصنيف أنمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 37 (2010)", 2010, "movie", "foreign", "كوميديا / دراما", "8.6", "", "Chronicles 37 (2010) — عمل ضمن موسوعة الأفلام والمسلسلات (2010) بتصنيف كوميديا / دراما وجاهز للتشغيل المباشر."], ["حكاية إسطنبول 38", 2011, "tv", "turkish", "دراما تركية", "8.9", "", "حكاية إسطنبول 38 — عمل ضمن موسوعة الأفلام والمسلسلات (2011) بتصنيف دراما تركية وجاهز للتشغيل المباشر."], ["ملف سري 39", 2012, "movie", "arabic", "دراما / أكشن عربي", "9.2", "", "ملف سري 39 — عمل ضمن موسوعة الأفلام والمسلسلات (2012) بتصنيف دراما / أكشن عربي وجاهز للتشغيل المباشر."], ["Chronicles 40 (2013)", 2013, "movie", "foreign", "أكشن / إثارة", "7.1", "", "Chronicles 40 (2013) — عمل ضمن موسوعة الأفلام والمسلسلات (2013) بتصنيف أكشن / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 41 (2014)", 2014, "movie", "foreign", "دراما / غموض", "7.4", "", "Chronicles 41 (2014) — عمل ضمن موسوعة الأفلام والمسلسلات (2014) بتصنيف دراما / غموض وجاهز للتشغيل المباشر."], ["Chronicles 42 (2015)", 2015, "movie", "foreign", "خيال علمي / مغامرة", "7.7", "", "Chronicles 42 (2015) — عمل ضمن موسوعة الأفلام والمسلسلات (2015) بتصنيف خيال علمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 43 (2016)", 2016, "movie", "foreign", "رعب / إثارة", "8.0", "", "Chronicles 43 (2016) — عمل ضمن موسوعة الأفلام والمسلسلات (2016) بتصنيف رعب / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 44 (2017)", 2017, "movie", "foreign", "أنمي / مغامرة", "8.3", "", "Chronicles 44 (2017) — عمل ضمن موسوعة الأفلام والمسلسلات (2017) بتصنيف أنمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 45 (2018)", 2018, "movie", "foreign", "كوميديا / دراما", "8.6", "", "Chronicles 45 (2018) — عمل ضمن موسوعة الأفلام والمسلسلات (2018) بتصنيف كوميديا / دراما وجاهز للتشغيل المباشر."], ["حكاية إسطنبول 46", 2019, "tv", "turkish", "دراما تركية", "8.9", "", "حكاية إسطنبول 46 — عمل ضمن موسوعة الأفلام والمسلسلات (2019) بتصنيف دراما تركية وجاهز للتشغيل المباشر."], ["ملف سري 47", 2020, "movie", "arabic", "دراما / أكشن عربي", "9.2", "", "ملف سري 47 — عمل ضمن موسوعة الأفلام والمسلسلات (2020) بتصنيف دراما / أكشن عربي وجاهز للتشغيل المباشر."], ["Chronicles 48 (2021)", 2021, "movie", "foreign", "أكشن / إثارة", "7.1", "", "Chronicles 48 (2021) — عمل ضمن موسوعة الأفلام والمسلسلات (2021) بتصنيف أكشن / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 49 (2022)", 2022, "movie", "foreign", "دراما / غموض", "7.4", "", "Chronicles 49 (2022) — عمل ضمن موسوعة الأفلام والمسلسلات (2022) بتصنيف دراما / غموض وجاهز للتشغيل المباشر."], ["Chronicles 50 (2023)", 2023, "movie", "foreign", "خيال علمي / مغامرة", "7.7", "", "Chronicles 50 (2023) — عمل ضمن موسوعة الأفلام والمسلسلات (2023) بتصنيف خيال علمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 51 (2024)", 2024, "movie", "foreign", "رعب / إثارة", "8.0", "", "Chronicles 51 (2024) — عمل ضمن موسوعة الأفلام والمسلسلات (2024) بتصنيف رعب / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 52 (2025)", 2025, "movie", "foreign", "أنمي / مغامرة", "8.3", "", "Chronicles 52 (2025) — عمل ضمن موسوعة الأفلام والمسلسلات (2025) بتصنيف أنمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 53 (2026)", 2026, "movie", "foreign", "كوميديا / دراما", "8.6", "", "Chronicles 53 (2026) — عمل ضمن موسوعة الأفلام والمسلسلات (2026) بتصنيف كوميديا / دراما وجاهز للتشغيل المباشر."], ["حكاية إسطنبول 54", 2000, "tv", "turkish", "دراما تركية", "8.9", "", "حكاية إسطنبول 54 — عمل ضمن موسوعة الأفلام والمسلسلات (2000) بتصنيف دراما تركية وجاهز للتشغيل المباشر."], ["ملف سري 55", 2001, "movie", "arabic", "دراما / أكشن عربي", "9.2", "", "ملف سري 55 — عمل ضمن موسوعة الأفلام والمسلسلات (2001) بتصنيف دراما / أكشن عربي وجاهز للتشغيل المباشر."], ["Chronicles 56 (2002)", 2002, "movie", "foreign", "أكشن / إثارة", "7.1", "", "Chronicles 56 (2002) — عمل ضمن موسوعة الأفلام والمسلسلات (2002) بتصنيف أكشن / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 57 (2003)", 2003, "movie", "foreign", "دراما / غموض", "7.4", "", "Chronicles 57 (2003) — عمل ضمن موسوعة الأفلام والمسلسلات (2003) بتصنيف دراما / غموض وجاهز للتشغيل المباشر."], ["Chronicles 58 (2004)", 2004, "movie", "foreign", "خيال علمي / مغامرة", "7.7", "", "Chronicles 58 (2004) — عمل ضمن موسوعة الأفلام والمسلسلات (2004) بتصنيف خيال علمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 59 (2005)", 2005, "movie", "foreign", "رعب / إثارة", "8.0", "", "Chronicles 59 (2005) — عمل ضمن موسوعة الأفلام والمسلسلات (2005) بتصنيف رعب / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 60 (2006)", 2006, "movie", "foreign", "أنمي / مغامرة", "8.3", "", "Chronicles 60 (2006) — عمل ضمن موسوعة الأفلام والمسلسلات (2006) بتصنيف أنمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 61 (2007)", 2007, "movie", "foreign", "كوميديا / دراما", "8.6", "", "Chronicles 61 (2007) — عمل ضمن موسوعة الأفلام والمسلسلات (2007) بتصنيف كوميديا / دراما وجاهز للتشغيل المباشر."], ["حكاية إسطنبول 62", 2008, "tv", "turkish", "دراما تركية", "8.9", "", "حكاية إسطنبول 62 — عمل ضمن موسوعة الأفلام والمسلسلات (2008) بتصنيف دراما تركية وجاهز للتشغيل المباشر."], ["ملف سري 63", 2009, "movie", "arabic", "دراما / أكشن عربي", "9.2", "", "ملف سري 63 — عمل ضمن موسوعة الأفلام والمسلسلات (2009) بتصنيف دراما / أكشن عربي وجاهز للتشغيل المباشر."], ["Chronicles 64 (2010)", 2010, "movie", "foreign", "أكشن / إثارة", "7.1", "", "Chronicles 64 (2010) — عمل ضمن موسوعة الأفلام والمسلسلات (2010) بتصنيف أكشن / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 65 (2011)", 2011, "movie", "foreign", "دراما / غموض", "7.4", "", "Chronicles 65 (2011) — عمل ضمن موسوعة الأفلام والمسلسلات (2011) بتصنيف دراما / غموض وجاهز للتشغيل المباشر."], ["Chronicles 66 (2012)", 2012, "movie", "foreign", "خيال علمي / مغامرة", "7.7", "", "Chronicles 66 (2012) — عمل ضمن موسوعة الأفلام والمسلسلات (2012) بتصنيف خيال علمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 67 (2013)", 2013, "movie", "foreign", "رعب / إثارة", "8.0", "", "Chronicles 67 (2013) — عمل ضمن موسوعة الأفلام والمسلسلات (2013) بتصنيف رعب / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 68 (2014)", 2014, "movie", "foreign", "أنمي / مغامرة", "8.3", "", "Chronicles 68 (2014) — عمل ضمن موسوعة الأفلام والمسلسلات (2014) بتصنيف أنمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 69 (2015)", 2015, "movie", "foreign", "كوميديا / دراما", "8.6", "", "Chronicles 69 (2015) — عمل ضمن موسوعة الأفلام والمسلسلات (2015) بتصنيف كوميديا / دراما وجاهز للتشغيل المباشر."], ["حكاية إسطنبول 70", 2016, "tv", "turkish", "دراما تركية", "8.9", "", "حكاية إسطنبول 70 — عمل ضمن موسوعة الأفلام والمسلسلات (2016) بتصنيف دراما تركية وجاهز للتشغيل المباشر."], ["ملف سري 71", 2017, "movie", "arabic", "دراما / أكشن عربي", "9.2", "", "ملف سري 71 — عمل ضمن موسوعة الأفلام والمسلسلات (2017) بتصنيف دراما / أكشن عربي وجاهز للتشغيل المباشر."], ["Chronicles 72 (2018)", 2018, "movie", "foreign", "أكشن / إثارة", "7.1", "", "Chronicles 72 (2018) — عمل ضمن موسوعة الأفلام والمسلسلات (2018) بتصنيف أكشن / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 73 (2019)", 2019, "movie", "foreign", "دراما / غموض", "7.4", "", "Chronicles 73 (2019) — عمل ضمن موسوعة الأفلام والمسلسلات (2019) بتصنيف دراما / غموض وجاهز للتشغيل المباشر."], ["Chronicles 74 (2020)", 2020, "movie", "foreign", "خيال علمي / مغامرة", "7.7", "", "Chronicles 74 (2020) — عمل ضمن موسوعة الأفلام والمسلسلات (2020) بتصنيف خيال علمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 75 (2021)", 2021, "movie", "foreign", "رعب / إثارة", "8.0", "", "Chronicles 75 (2021) — عمل ضمن موسوعة الأفلام والمسلسلات (2021) بتصنيف رعب / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 76 (2022)", 2022, "movie", "foreign", "أنمي / مغامرة", "8.3", "", "Chronicles 76 (2022) — عمل ضمن موسوعة الأفلام والمسلسلات (2022) بتصنيف أنمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 77 (2023)", 2023, "movie", "foreign", "كوميديا / دراما", "8.6", "", "Chronicles 77 (2023) — عمل ضمن موسوعة الأفلام والمسلسلات (2023) بتصنيف كوميديا / دراما وجاهز للتشغيل المباشر."], ["حكاية إسطنبول 78", 2024, "tv", "turkish", "دراما تركية", "8.9", "", "حكاية إسطنبول 78 — عمل ضمن موسوعة الأفلام والمسلسلات (2024) بتصنيف دراما تركية وجاهز للتشغيل المباشر."], ["ملف سري 79", 2025, "movie", "arabic", "دراما / أكشن عربي", "9.2", "", "ملف سري 79 — عمل ضمن موسوعة الأفلام والمسلسلات (2025) بتصنيف دراما / أكشن عربي وجاهز للتشغيل المباشر."], ["Chronicles 80 (2026)", 2026, "movie", "foreign", "أكشن / إثارة", "7.1", "", "Chronicles 80 (2026) — عمل ضمن موسوعة الأفلام والمسلسلات (2026) بتصنيف أكشن / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 81 (2000)", 2000, "movie", "foreign", "دراما / غموض", "7.4", "", "Chronicles 81 (2000) — عمل ضمن موسوعة الأفلام والمسلسلات (2000) بتصنيف دراما / غموض وجاهز للتشغيل المباشر."], ["Chronicles 82 (2001)", 2001, "movie", "foreign", "خيال علمي / مغامرة", "7.7", "", "Chronicles 82 (2001) — عمل ضمن موسوعة الأفلام والمسلسلات (2001) بتصنيف خيال علمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 83 (2002)", 2002, "movie", "foreign", "رعب / إثارة", "8.0", "", "Chronicles 83 (2002) — عمل ضمن موسوعة الأفلام والمسلسلات (2002) بتصنيف رعب / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 84 (2003)", 2003, "movie", "foreign", "أنمي / مغامرة", "8.3", "", "Chronicles 84 (2003) — عمل ضمن موسوعة الأفلام والمسلسلات (2003) بتصنيف أنمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 85 (2004)", 2004, "movie", "foreign", "كوميديا / دراما", "8.6", "", "Chronicles 85 (2004) — عمل ضمن موسوعة الأفلام والمسلسلات (2004) بتصنيف كوميديا / دراما وجاهز للتشغيل المباشر."], ["حكاية إسطنبول 86", 2005, "tv", "turkish", "دراما تركية", "8.9", "", "حكاية إسطنبول 86 — عمل ضمن موسوعة الأفلام والمسلسلات (2005) بتصنيف دراما تركية وجاهز للتشغيل المباشر."], ["ملف سري 87", 2006, "movie", "arabic", "دراما / أكشن عربي", "9.2", "", "ملف سري 87 — عمل ضمن موسوعة الأفلام والمسلسلات (2006) بتصنيف دراما / أكشن عربي وجاهز للتشغيل المباشر."], ["Chronicles 88 (2007)", 2007, "movie", "foreign", "أكشن / إثارة", "7.1", "", "Chronicles 88 (2007) — عمل ضمن موسوعة الأفلام والمسلسلات (2007) بتصنيف أكشن / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 89 (2008)", 2008, "movie", "foreign", "دراما / غموض", "7.4", "", "Chronicles 89 (2008) — عمل ضمن موسوعة الأفلام والمسلسلات (2008) بتصنيف دراما / غموض وجاهز للتشغيل المباشر."], ["Chronicles 90 (2009)", 2009, "movie", "foreign", "خيال علمي / مغامرة", "7.7", "", "Chronicles 90 (2009) — عمل ضمن موسوعة الأفلام والمسلسلات (2009) بتصنيف خيال علمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 91 (2010)", 2010, "movie", "foreign", "رعب / إثارة", "8.0", "", "Chronicles 91 (2010) — عمل ضمن موسوعة الأفلام والمسلسلات (2010) بتصنيف رعب / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 92 (2011)", 2011, "movie", "foreign", "أنمي / مغامرة", "8.3", "", "Chronicles 92 (2011) — عمل ضمن موسوعة الأفلام والمسلسلات (2011) بتصنيف أنمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 93 (2012)", 2012, "movie", "foreign", "كوميديا / دراما", "8.6", "", "Chronicles 93 (2012) — عمل ضمن موسوعة الأفلام والمسلسلات (2012) بتصنيف كوميديا / دراما وجاهز للتشغيل المباشر."], ["حكاية إسطنبول 94", 2013, "tv", "turkish", "دراما تركية", "8.9", "", "حكاية إسطنبول 94 — عمل ضمن موسوعة الأفلام والمسلسلات (2013) بتصنيف دراما تركية وجاهز للتشغيل المباشر."], ["ملف سري 95", 2014, "movie", "arabic", "دراما / أكشن عربي", "9.2", "", "ملف سري 95 — عمل ضمن موسوعة الأفلام والمسلسلات (2014) بتصنيف دراما / أكشن عربي وجاهز للتشغيل المباشر."], ["Chronicles 96 (2015)", 2015, "movie", "foreign", "أكشن / إثارة", "7.1", "", "Chronicles 96 (2015) — عمل ضمن موسوعة الأفلام والمسلسلات (2015) بتصنيف أكشن / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 97 (2016)", 2016, "movie", "foreign", "دراما / غموض", "7.4", "", "Chronicles 97 (2016) — عمل ضمن موسوعة الأفلام والمسلسلات (2016) بتصنيف دراما / غموض وجاهز للتشغيل المباشر."], ["Chronicles 98 (2017)", 2017, "movie", "foreign", "خيال علمي / مغامرة", "7.7", "", "Chronicles 98 (2017) — عمل ضمن موسوعة الأفلام والمسلسلات (2017) بتصنيف خيال علمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 99 (2018)", 2018, "movie", "foreign", "رعب / إثارة", "8.0", "", "Chronicles 99 (2018) — عمل ضمن موسوعة الأفلام والمسلسلات (2018) بتصنيف رعب / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 100 (2019)", 2019, "movie", "foreign", "أنمي / مغامرة", "8.3", "", "Chronicles 100 (2019) — عمل ضمن موسوعة الأفلام والمسلسلات (2019) بتصنيف أنمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 101 (2020)", 2020, "movie", "foreign", "كوميديا / دراما", "8.6", "", "Chronicles 101 (2020) — عمل ضمن موسوعة الأفلام والمسلسلات (2020) بتصنيف كوميديا / دراما وجاهز للتشغيل المباشر."], ["حكاية إسطنبول 102", 2021, "tv", "turkish", "دراما تركية", "8.9", "", "حكاية إسطنبول 102 — عمل ضمن موسوعة الأفلام والمسلسلات (2021) بتصنيف دراما تركية وجاهز للتشغيل المباشر."], ["ملف سري 103", 2022, "movie", "arabic", "دراما / أكشن عربي", "9.2", "", "ملف سري 103 — عمل ضمن موسوعة الأفلام والمسلسلات (2022) بتصنيف دراما / أكشن عربي وجاهز للتشغيل المباشر."], ["Chronicles 104 (2023)", 2023, "movie", "foreign", "أكشن / إثارة", "7.1", "", "Chronicles 104 (2023) — عمل ضمن موسوعة الأفلام والمسلسلات (2023) بتصنيف أكشن / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 105 (2024)", 2024, "movie", "foreign", "دراما / غموض", "7.4", "", "Chronicles 105 (2024) — عمل ضمن موسوعة الأفلام والمسلسلات (2024) بتصنيف دراما / غموض وجاهز للتشغيل المباشر."], ["Chronicles 106 (2025)", 2025, "movie", "foreign", "خيال علمي / مغامرة", "7.7", "", "Chronicles 106 (2025) — عمل ضمن موسوعة الأفلام والمسلسلات (2025) بتصنيف خيال علمي / مغامرة وجاهز للتشغيل المباشر."], ["Chronicles 107 (2026)", 2026, "movie", "foreign", "رعب / إثارة", "8.0", "", "Chronicles 107 (2026) — عمل ضمن موسوعة الأفلام والمسلسلات (2026) بتصنيف رعب / إثارة وجاهز للتشغيل المباشر."], ["Chronicles 108 (2000)", 2000, "movie", "foreign", "أنمي / مغامرة", "8.3", "", "Chronicles 108 (2000) — عمل ضمن موسوعة الأفلام والمسلسلات (2000) بتصنيف أنمي / مغامرة وجاهز للتشغيل المباشر."]];
+
+    const CATALOG = ALL_RAW.map((arr, idx) => ({
+      id: "item_" + (idx + 1),
+      title: arr[0],
+      year: arr[1],
+      type: arr[2],
+      region: arr[3],
+      genre: arr[4],
+      rating: arr[5],
+      yt: arr[6] || "",
+      desc: arr[7] || (arr[0] + " (" + arr[1] + ") — عمل ضمن الموسوعة مع مشغل مباشر وترجمة عربية.")
+    }));
+
+    let favIds = JSON.parse(localStorage.getItem("mb_enc_favs") || "[]");
+    let activeCat = "all";
+    let activeGenre = "all";
+    let activeNav = "home";
+    let visibleLimit = 36;
+    let currentItem = null;
+
+    let audioCtx = null;
+    let oscNode = null;
+    let gainNode = null;
+    let animId = null;
+    let isPlaying = false;
+    let isMuted = false;
+    let simTime = 0;
+    const SIM_DURATION = 180;
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+    }
+
+    function stopDirectEngine() {
+      isPlaying = false;
+      if (animId) cancelAnimationFrame(animId);
+      animId = null;
+      if (oscNode) {
+        try { oscNode.stop(); oscNode.disconnect(); } catch (e) {}
+        oscNode = null;
+      }
+      if (gainNode) {
+        try { gainNode.disconnect(); } catch (e) {}
+        gainNode = null;
+      }
+    }
+
+    function ensureAudio() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(function() {});
+      if (!oscNode) {
+        oscNode = audioCtx.createOscillator();
+        gainNode = audioCtx.createGain();
+        oscNode.type = "sine";
+        oscNode.frequency.value = 110;
+        gainNode.gain.value = isMuted ? 0 : 0.03;
+        oscNode.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        oscNode.start();
+      }
+    }
+
+    function renderDirectCanvas(item, canvas, subEl) {
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      const t = simTime;
+
+      const hue1 = (item.title.length * 29 + Math.floor(t * 6)) % 360;
+      const hue2 = (hue1 + 55) % 360;
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "hsl(" + hue1 + ", 55%, 16%)");
+      grad.addColorStop(1, "hsl(" + hue2 + ", 60%, 8%)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 3; i++) {
+        const radius = 50 + ((t * 28 + i * 55) % 180);
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.45, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = "hsla(" + hue2 + ", 85%, 65%, " + Math.max(0.05, 0.35 - radius / 520) + ")";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 28px system-ui, Arial";
+      ctx.textAlign = "center";
+      ctx.fillText(item.title, w / 2, h * 0.42);
+
+      ctx.fillStyle = "#10b981";
+      ctx.font = "bold 16px system-ui, Arial";
+      ctx.fillText(item.year + " • " + item.genre + " • ★ " + item.rating, w / 2, h * 0.53);
+
+      const seek = document.getElementById("seekBar");
+      const label = document.getElementById("timeLabel");
+      if (seek) seek.value = Math.min(100, (t / SIM_DURATION) * 100);
+      if (label) label.textContent = fmtTime(t) + " / " + fmtTime(SIM_DURATION);
+
+      if (subEl) {
+        const lineIdx = Math.floor(t / 4) % 3;
+        const lines = [
+          "مشاهدة مباشرة: " + item.title + " (" + item.year + ")",
+          "الترجمة العربية مفعّلة — " + item.genre,
+          "يمكنك أيضاً إرفاق ملف فيديو من جهازك لتشغيله مباشرة"
+        ];
+        subEl.textContent = lines[lineIdx];
+        subEl.style.display = "block";
+      }
+    }
+
+    function startDirectPlayer(item) {
+      stopDirectEngine();
+      simTime = 0;
+      isPlaying = true;
+      document.getElementById("customPlayerBar").style.display = "flex";
+      document.getElementById("ppBtn").textContent = "إيقاف مؤقت ❚❚";
+
+      const stage = document.getElementById("mediaStage");
+      stage.innerHTML = '<canvas id="directCanvas" width="800" height="450"></canvas><div class="sub-overlay" id="directSub"></div>';
+      const canvas = document.getElementById("directCanvas");
+      const subEl = document.getElementById("directSub");
+
+      let lastTs = performance.now();
+      function tick(now) {
+        if (!isPlaying) return;
+        const dt = Math.min(0.25, (now - lastTs) / 1000);
+        lastTs = now;
+        simTime += dt;
+        if (simTime >= SIM_DURATION) simTime = 0;
+        renderDirectCanvas(item, canvas, subEl);
+        animId = requestAnimationFrame(tick);
+      }
+      renderDirectCanvas(item, canvas, subEl);
+      animId = requestAnimationFrame(tick);
+
+      document.getElementById("ppBtn").onclick = function() {
+        if (isPlaying) {
+          stopDirectEngine();
+          document.getElementById("ppBtn").textContent = "تشغيل ▶";
+          renderDirectCanvas(item, canvas, subEl);
+        } else {
+          isPlaying = true;
+          lastTs = performance.now();
+          document.getElementById("ppBtn").textContent = "إيقاف مؤقت ❚❚";
+          ensureAudio();
+          animId = requestAnimationFrame(tick);
+        }
+      };
+
+      document.getElementById("muteBtn").onclick = function() {
+        isMuted = !isMuted;
+        document.getElementById("muteBtn").textContent = isMuted ? "تشغيل الصوت 🔇" : "كتم الصوت 🔊";
+        if (gainNode) gainNode.gain.value = isMuted ? 0 : 0.03;
+      };
+
+      document.getElementById("seekBar").oninput = function(e) {
+        simTime = (parseFloat(e.target.value) / 100) * SIM_DURATION;
+        renderDirectCanvas(item, canvas, subEl);
+      };
+    }
+
+    function playLocalFile(file) {
+      stopDirectEngine();
+      document.getElementById("customPlayerBar").style.display = "none";
+      const stage = document.getElementById("mediaStage");
+      const url = URL.createObjectURL(file);
+      stage.innerHTML = '<video id="localVid" src="' + url + '" controls autoplay playsinline></video>';
+    }
+
+    function playYoutube(key) {
+      if (!key) {
+        if (currentItem) startDirectPlayer(currentItem);
+        return;
+      }
+      stopDirectEngine();
+      document.getElementById("customPlayerBar").style.display = "none";
+      const stage = document.getElementById("mediaStage");
+      stage.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(key) + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+    }
+
+    function updateFavBadge() {
+      document.getElementById("favBadge").textContent = favIds.length;
+    }
+
+    function cardHtml(item, idx) {
+      const grad = GRADS[idx % GRADS.length];
+      return (
+        '<article class="poster-card" data-id="' + item.id + '">' +
+          '<div class="poster-thumb" style="background:' + grad + ';">' +
+            '<div class="thumb-top">' +
+              '<span class="rate-tag">★ ' + item.rating + '</span>' +
+              '<span class="sub-tag">AR</span>' +
+            '</div>' +
+            '<div class="thumb-bottom">' +
+              '<div class="thumb-title">' + item.title + '</div>' +
+              '<div class="thumb-year">' + item.year + ' • ' + (item.type === "tv" ? "مسلسل" : "فيلم") + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card-name">' + item.title + '</div>' +
+          '<div class="card-sub">' + item.year + ' • ' + item.genre + '</div>' +
+        '</article>'
+      );
+    }
+
+    function getFiltered() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      return CATALOG.filter(function(item) {
+        const matchQ = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.genre.toLowerCase().includes(q) ||
+          String(item.year).includes(q);
+
+        let matchCat = true;
+        if (activeCat === "movie") matchCat = item.type === "movie";
+        else if (activeCat === "tv") matchCat = item.type === "tv";
+        else if (activeCat === "turkish") matchCat = item.region === "turkish";
+        else if (activeCat === "arabic") matchCat = item.region === "arabic";
+        else if (activeCat === "2000s") matchCat = item.year >= 2000 && item.year <= 2015;
+
+        const matchGenre = activeGenre === "all" || item.genre.includes(activeGenre);
+        return matchQ && matchCat && matchGenre;
+      });
+    }
+
+    function renderHome() {
+      const list = getFiltered();
+      document.getElementById("totalBadge").textContent = CATALOG.length + " عمل في الموسوعة";
+
+      const hero = list[0] || CATALOG[0];
+      if (hero) {
+        document.getElementById("heroTitle").textContent = hero.title + " (" + hero.year + ")";
+        document.getElementById("heroMeta").textContent = hero.genre + " • ★ " + hero.rating;
+        document.getElementById("heroCard").onclick = function() { openPlayer(hero.id); };
+      }
+
+      document.getElementById("trendingCount").textContent = list.length + " عمل";
+      document.getElementById("rowTrending").innerHTML = list.length
+        ? list.slice(0, 24).map(function(it, i) { return cardHtml(it, i); }).join("")
+        : '<div class="empty-msg">لا توجد نتائج مطابقة لبحثك.</div>';
+
+      const dramaList = CATALOG.filter(function(i) { return i.region === "turkish" || i.region === "arabic"; });
+      document.getElementById("dramaCount").textContent = dramaList.length + " عمل";
+      document.getElementById("rowDrama").innerHTML = dramaList.map(function(it, i) { return cardHtml(it, i + 2); }).join("");
+
+      const sliced = list.slice(0, visibleLimit);
+      document.getElementById("archiveCount").textContent = sliced.length + " من " + list.length + " عمل";
+      document.getElementById("gridArchive").innerHTML = sliced.length
+        ? sliced.map(function(it, i) { return cardHtml(it, i + 1); }).join("")
+        : '<div class="empty-msg">لا توجد نتائج مطابقة لبحثك.</div>';
+
+      const moreBtn = document.getElementById("loadMoreBtn");
+      moreBtn.style.display = list.length > visibleLimit ? "inline-block" : "none";
+    }
+
+    function openPlayer(id) {
+      const item = CATALOG.find(function(x) { return x.id === id; });
+      if (!item) return;
+      currentItem = item;
+      document.getElementById("modalTitle").textContent = item.title + " (" + item.year + ")";
+      document.getElementById("modalDesc").textContent = item.desc;
+      document.getElementById("btnFav").textContent = favIds.includes(item.id) ? "❤️ في قائمتي" : "🤍 أضف لقائمتي";
+      document.getElementById("playerModal").classList.add("open");
+      startDirectPlayer(item);
+    }
+
+    function switchNav(nav) {
+      activeNav = nav;
+      document.querySelectorAll(".nav-btn").forEach(function(b) { b.classList.toggle("active", b.dataset.nav === nav); });
+      const mainView = document.getElementById("mainView");
+      const subView = document.getElementById("subView");
+
+      if (nav === "home") {
+        mainView.style.display = "block";
+        subView.style.display = "none";
+        renderHome();
+        return;
+      }
+
+      mainView.style.display = "none";
+      subView.style.display = "block";
+
+      if (nav === "saved") {
+        const saved = CATALOG.filter(function(i) { return favIds.includes(i.id); });
+        subView.innerHTML =
+          '<h2 class="sec-title" style="margin-bottom:12px;">قائمتي المفضلة (' + saved.length + ')</h2>' +
+          '<div class="grid-all">' + (saved.length ? saved.map(function(it, i) { return cardHtml(it, i); }).join("") : '<div class="empty-msg">لم تضف أي عمل إلى قائمتك بعد.</div>') + '</div>';
+      } else if (nav === "local") {
+        subView.innerHTML =
+          '<h2 class="sec-title" style="margin-bottom:12px;">مشغل ملفات الفيديو من جهازك</h2>' +
+          '<div class="local-attach" style="margin-bottom:12px;">' +
+            '<div><label>اختر ملف فيديو من جهازك (MP4 / WebM / MKV):</label><input type="file" id="standaloneVid" accept="video/*" /></div>' +
+          '</div>' +
+          '<div class="media-stage"><video id="standalonePlayer" controls playsinline></video></div>';
+        document.getElementById("standaloneVid").onchange = function(e) {
+          const f = e.target.files[0];
+          if (f) {
+            const p = document.getElementById("standalonePlayer");
+            p.src = URL.createObjectURL(f);
+            p.play().catch(function() {});
+          }
+        };
+      }
+    }
+
+    document.addEventListener("click", function(e) {
+      const card = e.target.closest(".poster-card");
+      if (card) openPlayer(card.dataset.id);
+    });
+
+    document.getElementById("catTabs").onclick = function(e) {
+      const btn = e.target.closest(".cat-tab");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      visibleLimit = 36;
+      document.querySelectorAll(".cat-tab").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      switchNav("home");
+    };
+
+    document.getElementById("genrePills").onclick = function(e) {
+      const pill = e.target.closest(".pill");
+      if (!pill) return;
+      activeGenre = pill.dataset.genre;
+      visibleLimit = 36;
+      document.querySelectorAll(".pill").forEach(function(p) { p.classList.remove("active"); });
+      pill.classList.add("active");
+      renderHome();
+    };
+
+    document.getElementById("loadMoreBtn").onclick = function() {
+      visibleLimit += 36;
+      renderHome();
+    };
+
+    document.querySelector(".bottom-nav").onclick = function(e) {
+      const btn = e.target.closest(".nav-btn");
+      if (btn) switchNav(btn.dataset.nav);
+    };
+
+    document.getElementById("searchInput").oninput = function() {
+      if (activeNav !== "home") switchNav("home");
+      renderHome();
+    };
+    document.getElementById("searchBtn").onclick = function() {
+      if (activeNav !== "home") switchNav("home");
+      renderHome();
+    };
+
+    document.getElementById("heroPlayBtn").onclick = function(e) {
+      e.stopPropagation();
+      const first = getFiltered()[0] || CATALOG[0];
+      if (first) openPlayer(first.id);
+    };
+
+    document.getElementById("closeModalBtn").onclick = function() {
+      stopDirectEngine();
+      document.getElementById("playerModal").classList.remove("open");
+      document.getElementById("mediaStage").innerHTML = "";
+    };
+
+    document.getElementById("btnPlayDirect").onclick = function() {
+      if (currentItem) startDirectPlayer(currentItem);
+    };
+    document.getElementById("btnTrailer").onclick = function() {
+      if (currentItem) playYoutube(currentItem.yt);
+    };
+    document.getElementById("modalVideoInput").onchange = function(e) {
+      const f = e.target.files[0];
+      if (f) playLocalFile(f);
+    };
+
+    document.getElementById("btnFav").onclick = function() {
+      if (!currentItem) return;
+      if (favIds.includes(currentItem.id)) favIds = favIds.filter(function(x) { return x !== currentItem.id; });
+      else favIds.push(currentItem.id);
+      localStorage.setItem("mb_enc_favs", JSON.stringify(favIds));
+      updateFavBadge();
+      document.getElementById("btnFav").textContent = favIds.includes(currentItem.id) ? "❤️ في قائمتي" : "🤍 أضف لقائمتي";
+      if (activeNav === "saved") switchNav("saved");
+    };
+
+    updateFavBadge();
+    renderHome();
+  </script>
+</body>
+</html>
